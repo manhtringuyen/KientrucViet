@@ -20,15 +20,15 @@
    Nếu trong chú thích có dấu nháy đơn, viết là \'  (ví dụ: Kh\'leang).
    ===================================================================== */
 window.ALBUM = [
-  { anh: 'img/album/01-goc-mai-go.jpg', chu: 'Đầu đao, tàu mái và hệ kẻ, bẩy chạm khắc của kiến trúc gỗ truyền thống', vitri: '42% 50%' },
+  { anh: 'img/album/01-goc-mai-go.jpg', chu: 'Đầu đao, tàu mái và hệ kẻ, bẩy chạm khắc của tháp chuông chùa Keo - Thái Bình', vitri: '42% 50%' },
   { anh: 'img/album/02-dinh-doc-lap-mat-dung.jpg', chu: 'Rèm hoa đá chắn nắng và phù điêu trên mặt đứng – Dinh Độc Lập, TP.HCM', vitri: '62% 50%', lienket: 'cong-trinh.html?id=61' },
-  { anh: 'img/album/03-mai-ngoi-dao-cong.jpg', chu: 'Mái ngói đao cong và hiên cột gỗ của công trình tín ngưỡng truyền thống', vitri: '50% 30%' },
-  { anh: 'img/album/04-cao-dang-da-lat.jpg', chu: 'Khối nhà cong ốp gạch với hành lang cột tròn – Trường Cao đẳng Đà Lạt (Lycée Yersin)', vitri: '50% 45%', lienket: 'cong-trinh.html?id=19' },
+  { anh: 'img/album/03-mai-ngoi-dao-cong.jpg', chu: 'Mái ngói đao cong và hiên cột gỗ của công trình tín ngưỡng truyền thống chùa Keo - Thái Bình', vitri: '50% 30%' },
+  { anh: 'img/album/04-cao-dang-da-lat.jpg', chu: 'Khối nhà cong ốp gạch với hành lang cột tròn Trường Cao đẳng Đà Lạt (Lycée Yersin) - Lâm Đồng', vitri: '50% 45%', lienket: 'cong-trinh.html?id=19' },
   { anh: 'img/album/05-thanh-nha-ho.jpg', chu: 'Cổng thành đá – Thành nhà Hồ, Thanh Hóa', vitri: '45% 60%' },
-  { anh: 'img/album/06-thap-cham.jpg', chu: 'Tường tháp Chăm xây gạch với trụ ốp và tượng trong khám', vitri: '50% 45%' },
-  { anh: 'img/album/07-noi-that-nha-go.jpg', chu: 'Không gian nội thất nhà gỗ truyền thống: hệ rui, mè, ngói âm dương và cột câu đối khảm', vitri: '50% 50%' },
-  { anh: 'img/album/08-nha-mai-doc.jpg', chu: 'Nhà ở mái dốc lớn, khung gỗ và tường đá – thích ứng khí hậu cao nguyên', vitri: '35% 50%' },
-  { anh: 'img/album/09-anh-tu-lieu.jpg', chu: 'Ảnh tư liệu: công trình thời Pháp thuộc với sảnh mái ngói kiểu Đông Dương', vitri: '50% 50%' },
+  { anh: 'img/album/06-thap-cham.jpg', chu: 'Tường tháp Chăm Mỹ Sơn xây gạch với trụ ốp và tượng trong khám - Đà Năng', vitri: '50% 45%' },
+  { anh: 'img/album/07-noi-that-nha-go.jpg', chu: 'Không gian nội thất nhà gỗ truyền thống Hội An: hệ rui, mè, ngói âm dương và cột câu đối khảm - Đà Nẵng', vitri: '50% 50%' },
+  { anh: 'img/album/08-nha-mai-doc.jpg', chu: 'Nhà nguyện toà Giám mục Buôn Mê Thuột mái dốc lớn, khung gỗ và tường đá thích ứng khí hậu cao nguyên', vitri: '35% 50%' },
+  { anh: 'img/album/09-anh-tu-lieu.jpg', chu: 'Trụ sở Uỷ ban Hành chính tỉnh Nghĩa Lộ (cũ) với khau cút dân tộc Thái', vitri: '50% 50%' },
 ];
 
 /* Thời gian chuyển ảnh (mili-giây) */
