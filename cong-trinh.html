@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hồ sơ công trình – Kiến trúc Việt</title>
+<meta name="claude:search" content="Danh mục và trang hồ sơ từng công trình: giới thiệu, lịch sử, người thiết kế, ảnh, thuộc tính, ghi chép khảo sát, bình luận chuyên sâu và liên kết bản đồ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="w" id="main"></main>
+<script src="assets/album.js"></script><script src="assets/data.js"></script><script src="assets/core.js"></script>
+<script>
+{
+const id = +QS.get('id');
+const b = B.find(x => x.id === id);
+const ORDER = [...B].sort((x, y) => pIdx(x) - pIdx(y) || x.name.localeCompare(y.name, 'vi'));
+if (!b) {
+  layout('cong-trinh.html', {title:'Hồ sơ công trình', sub:'Mỗi công trình có bản giới thiệu ngắn (thông tin, lịch sử, người thiết kế), ảnh, thuộc tính kiến trúc, liên kết bản đồ; một số công trình có thêm ghi chép khảo sát và bình luận chuyên sâu từ báo cáo của đề án.'});
+  $('main').innerHTML = `<div class="idx">${PER.map((p, i) => `<section><h2><i style="background:${PCOL[i]}"></i>${esc(p)} <span style="color:var(--mut);font-weight:500;font-size:14px">${B.filter(x => x.period === p).length}</span></h2>${ORDER.filter(x => x.period === p).map(x => `<a href="${bUrl(x)}">${thumb(x)}<span>${esc(x.name)}<small>${esc([x.prov, x.year].filter(Boolean).join(' · '))}${x.bl ? ' · có bình luận chuyên sâu' : ''}</small></span></a>`).join('')}</section>`).join('')}</div>`;
+} else {
+  document.title = b.name + ' – Kiến trúc Việt';
+  layout('cong-trinh.html', {crumb:`<a href="index.html">Trang chủ</a> / <a href="cong-trinh.html">Hồ sơ công trình</a>`, title: esc(b.name), sub: esc([b.period, b.type, b.prov].filter(Boolean).join(' · '))});
+  const G = b.imgs || (b.img ? [b.img] : []);
+  const gal = G.length ? `<div class="gwrap"><div class="gal" id="gal">${G.map((g, i) => `<img src="img/${g}.jpg" alt="${esc(b.name)} – ảnh ${i + 1}/${G.length}">`).join('')}</div>${G.length > 1 ? `<div class="th3">${G.map((g, i) => `<button data-gi="${i}" aria-pressed="${i === 0}" aria-label="Ảnh ${i + 1}"><img src="img/${g}.jpg" alt=""></button>`).join('')}</div>` : ''}${b.src ? `<div style="padding:0 12px 10px;font-size:12px;color:var(--mut)">Nguồn ảnh: ${esc(b.src)}</div>` : ''}</div>` : `<div class="gwrap">${ph(b, 1)}</div>`;
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${esc(v)}</dd>` : '';
+  const attrs = Object.keys(GRP).map(k => { const L = b.attrs.filter(a => G2[a] === k); return L.length ? `<div><h3>${k} · ${L.length}</h3><div>${L.map(a => `<a class="tag" style="text-decoration:none;color:inherit" href="tra-cuu.html?q=${encodeURIComponent(a)}">${esc(a)}</a>`).join('')}</div></div>` : ''; }).join('');
+  const sim = B.filter(x => x.id !== b.id).map(x => [x, x.attrs.filter(a => b.attrs.includes(a)).length / new Set([...x.attrs, ...b.attrs]).size]).sort((a, c) => c[1] - a[1]).slice(0, 4);
+  const AXD = window.AX; const ck = AXD ? AXD.CK.filter(c => c[2].some(a => b.attrs.includes(a))) : [];
+  const i = ORDER.indexOf(b), pv = ORDER[(i - 1 + ORDER.length) % ORDER.length], nx = ORDER[(i + 1) % ORDER.length];
+  $('main').innerHTML = `
+  <div class="bp"><div>${gal}</div>
+  <div class="facts"><span class="pp" style="background:${PCOL[pIdx(b)]}">${esc(b.period)}</span><h2 style="font-size:22px;font-weight:800">Thông tin công trình</h2>
+  <dl>${row('Năm xây dựng', b.nam || b.year)}${row('Địa chỉ', b.dc)}${row('Người thiết kế', b.kts)}${row('Chức năng', b.cn)}${row('Xếp hạng', b.xh)}</dl>
+  <div><b style="font-size:13px;color:var(--mut)">Vị trí trên bản đồ</b><div class="maps"><a href="${osmUrl(b)}" target="_blank" rel="noopener">🗺 OpenStreetMap</a><a href="${gmUrl(b)}" target="_blank" rel="noopener">📍 Google Maps</a></div><div style="font-size:12px;color:var(--mut);margin-top:6px">Mở trang tìm kiếm theo tên và địa chỉ; tọa độ chính xác sẽ bổ sung khi có dữ liệu khảo sát.</div></div>
+  <div><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="tra-cuu.html?q=${encodeURIComponent(b.type)}">Xem công trình cùng thể loại</a></div>
+  </div></div>
+  <section class="sec"><h2>Giới thiệu</h2><p class="intro">${esc(b.g || 'Đang bổ sung.')}</p><div class="srcn">Nguồn tổng hợp: ${esc(b.s || 'Hồ sơ đề án')}. Bản giới thiệu do nhóm biên tập demo tóm lược, cần đối chiếu trước khi công bố.</div></section>
+  ${b.ks ? `<section class="sec"><h2>Ghi chép từ phiếu khảo sát</h2><div class="ksn">${esc(b.ks).replace(/ - /g, '<br>– ')}</div><div class="srcn">Phiếu khảo sát công trình kiến trúc quan trọng/tiêu biểu, Phụ lục Báo cáo tổng hợp 2023 (p3), mục 2.2.</div></section>` : ''}
+  ${b.bl ? `<section class="sec bl"><h2>Bình luận chuyên sâu</h2><p style="margin:0 0 12px;color:var(--mut);font-size:14px;max-width:860px">Trích từ mục IV.4 “Kết quả khảo sát kiểm chứng”, Báo cáo tổng hợp Đề án số 2 – 2023 (p2). Bấm từng mục để mở.</p>${b.bl.map(([h, t], k) => `<details${k === 0 ? ' open' : ''}><summary>${esc(h)}</summary><p>${esc(t)}</p></details>`).join('')}</section>` : ''}
+  <section class="sec"><h2>Thuộc tính kiến trúc · ${b.attrs.length}</h2><div class="gr" style="padding:0">${attrs}</div></section>
+  ${ck.length ? `<section class="sec"><h2>Đặc trưng liên quan trong định hướng 2026</h2><p style="margin:0 0 10px;color:var(--mut);font-size:14px">Đặc trưng kiến trúc Việt Nam mà công trình này là dẫn chứng; bấm để xem ba trục khai thác – phát huy – sáng tạo.</p><div class="axk">${ck.map(c => `<a href="ba-truc.html?k=${c[0]}">${esc(c[1])}</a>`).join('')}</div></section>` : ''}
+  <section class="sec"><h2>Công trình có bộ thuộc tính gần nhất</h2><div class="ref">${sim.map(([x, s]) => refA(x, x.period + ' · giống ' + Math.round(s * 100) + '%')).join('')}</div></section>
+  <nav class="navb" aria-label="Công trình kế tiếp"><a href="${bUrl(pv)}"><small>← Công trình trước</small>${esc(pv.name)}</a><a href="${bUrl(nx)}" style="text-align:right"><small>Công trình sau →</small>${esc(nx.name)}</a></nav>`;
+  document.addEventListener('click', e => { const el = e.target.closest('[data-gi]'); if (!el) return; const g = $('gal'); g.scrollTo({ left: +el.dataset.gi * g.clientWidth, behavior: 'smooth' }); document.querySelectorAll('[data-gi]').forEach(x => x.setAttribute('aria-pressed', x === el)); });
+}
+}
+</script>
+
+</body>
+</html>
