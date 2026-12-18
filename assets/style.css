@@ -126,6 +126,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .ax3 .c .t{font:700 12px/1 var(--h);letter-spacing:.06em;text-transform:uppercase}
 .ax3 .c p{margin:0;font-size:14.5px}
 .ax3 .c .ex{font-size:12.5px;color:var(--mut);font-style:italic}
+.ax3 .c .mt{font-size:12px;color:var(--mut);line-height:1.45;word-break:break-word}
+.axn{grid-template-columns:1fr!important}
 .ax3 .c1{border-top:5px solid #C9621C}.ax3 .c2{border-top:5px solid #B58A12}.ax3 .c3{border-top:5px solid #15936B}
 .ax3 .c1 .t{color:#A44E14}.ax3 .c2 .t{color:#8A6A0A}.ax3 .c3 .t{color:#0E7A57}
 .ax3 .c .na{color:var(--mut);font-size:14px}
