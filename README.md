@@ -7,7 +7,7 @@ Bản demo cổng dữ liệu của Đề án VH.02.02/22-28 (Hội Kiến trúc
 | Trang | Nội dung |
 |---|---|
 | `index.html` | Trang chủ: mục đích của website, lối vào các nhiệm vụ |
-| `tra-cuu.html` | Tra cứu 70 công trình theo thể loại, giai đoạn, vùng miền, thuộc tính; lưới, ma trận, dòng thời gian, vùng miền; so sánh |
+| `tra-cuu.html` | Tra cứu 74 công trình (trong đó 56 công trình thuộc danh mục 57 công trình tiêu biểu) theo thể loại, giai đoạn, vùng miền, thuộc tính; lưới, ma trận, dòng thời gian, vùng miền; so sánh |
 | `cong-trinh.html` | Danh mục hồ sơ; `cong-trinh.html?id=N` là hồ sơ một công trình: giới thiệu, thông tin, người thiết kế, ảnh, ghi chép khảo sát, bình luận chuyên sâu, liên kết OpenStreetMap / Google Maps |
 | `nhu-cau.html` | Tra ngược giải pháp theo loại hình và vấn đề thiết kế |
 | `ba-truc.html` | Ba trục Truyền thống → Hiện tại → Tương lai (Báo cáo tổng hợp 2026) |
