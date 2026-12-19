@@ -63,6 +63,6 @@ function layout(cur, head) {
   document.body.prepend(top);
   if (head) { top.classList.add('hasb'); makeAlbum($('bnr'), { banner: true, start: PAGES.findIndex(p => p[0] === cur) * 2 }); }
   const f = document.createElement('footer');
-  f.innerHTML = `<div class="w"><span>Đề án VH.02.02/22-28 · Hội Kiến trúc sư Việt Nam</span><span>Bản demo tra cứu — dữ liệu chưa kiểm định để công bố</span></div>`;
+  f.innerHTML = `<div class="w fdis" role="note"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p><strong>Phiên bản website thử nghiệm không chính thức của Đề án VH.02.02/22-28 · Hội Kiến trúc sư Việt Nam.</strong> Bản demo tra cứu — dữ liệu chưa kiểm định để công bố. <strong>Tất cả các nội dung của trang web chưa được sự chấp thuận của Đề án VH.02.02/22-28 và Hội Kiến trúc sư Việt Nam.</strong></p></div>`;
   document.body.append(f);
 }
