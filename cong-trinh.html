@@ -11,7 +11,7 @@
 </head>
 <body>
 <main class="w" id="main"></main>
-<script src="assets/album.js"></script><script src="assets/data.js"></script><script src="assets/core.js"></script>
+<script src="assets/album.js"></script><script src="assets/data.js"></script><script src="assets/core.js"></script><script src="assets/inv.js"></script>
 <script>
 {
 const id = +QS.get('id');
@@ -26,18 +26,55 @@ if (!b) {
     'Miền Bắc 1954–86': ['1954–1986', 'Trong nền kinh tế kế hoạch hóa và thời bao cấp, kiến trúc miền Bắc theo phương châm “thích dụng, bền vững, kinh tế, đẹp trong điều kiện có thể”. Dù thiếu vật liệu, kỹ thuật tiến bộ rõ với khung bê tông cốt thép, gạch chịu lực và nhà lắp ghép tấm lớn, với sự hỗ trợ của chuyên gia Liên Xô, Trung Quốc, Đông Âu, Cuba. Công trình giản dị, tiết chế trang trí, giàu tính cộng đồng; các xu hướng chính là hiện đại xã hội chủ nghĩa, hiện đại – dân tộc (từ thập niên 1960: mái cong, lam, gạch hoa gió trên khung bê tông) và ảnh hưởng thô mộc giai đoạn 1975–1986.'],
     'Miền Nam 1954–86': ['1954–1986', 'Miền Nam phát triển theo mô hình kinh tế thị trường với viện trợ phương Tây; lực lượng kiến trúc sư đào tạo tại Đông Dương, Đà Lạt, Sài Gòn và Pháp. Giai đoạn 1954–1975 có nhiều chương trình xây dựng lớn, dùng phổ biến khung bê tông toàn khối, thép, kính, đá rửa, nhà cao tầng. Đây được xem là đỉnh cao của kiến trúc hiện đại bản địa hóa với ba phong cách: hiện đại – quốc tế, hiện đại – nhiệt đới (lam chắn nắng, tường hai lớp, gạch hoa gió, ô văng, hành lang) và hiện đại – dân tộc (hàng cột hiên, mái dốc, phù điêu và chi tiết cách điệu văn hóa Việt).'],
     'Sau Đổi mới': ['1986 – nay', 'Đổi mới mở ra kinh tế thị trường, đô thị hóa và hội nhập; đầu tư tư nhân và kiến trúc sư nước ngoài tham gia, sáng tác thoát khỏi khuôn mẫu trước đó. Kiến trúc phân nhánh thành nhiều xu hướng song hành: phục cổ (giả Pháp, sao chép mái cong – giảm dần sau 2000), quốc tế – hiện đại mới với cao tầng và công nghệ cao, và các hướng tìm bản sắc bền vững: địa phương, nhiệt đới, sinh thái với tre, đất, vật liệu thô mộc, giải pháp sinh khí hậu và bảo tồn thích ứng.'],
+  };  const ICO = {
+    'Truyền thống': '<path d="M6 30c6-2 11-7 14-13 2 1 5 1 8 1h8c3 0 6 0 8-1 3 6 8 11 14 13"/><path d="M14 27v19M50 27v19M24 46V31h16v15M8 46h48"/><path d="M27 16l5-6 5 6"/><path d="M20 24h24"/>',
+    'Thuộc địa Pháp': '<path d="M10 46h44M12 46V26h40v20"/><path d="M8 26l24-14 24 14z"/><path d="M19 46V36a4 4 0 0 1 8 0v10M37 46V36a4 4 0 0 1 8 0v10"/><circle cx="32" cy="20" r="2.5"/>',
+    'Miền Bắc 1954–86': '<path d="M10 48V14h22v34M32 48V22h22v26M6 48h52"/><path d="M15 20h4M23 20h4M15 27h4M23 27h4M15 34h4M23 34h4M15 41h4M23 41h4M37 28h4M45 28h4M37 35h4M45 35h4M37 42h4M45 42h4"/>',
+    'Miền Nam 1954–86': '<path d="M8 48h48M12 48V18h40v30"/><path d="M8 18h48"/><path d="M18 22v22M24 22v22M30 22v22M36 22v22M42 22v22M48 22v22"/><path d="M12 31h40"/>',
+    'Sau Đổi mới': '<path d="M8 48h48M14 48V26l18-12 18 12v22"/><path d="M22 48V34h20v14"/><path d="M42 20c4-8 11-10 14-10 0 6-4 13-12 14"/><path d="M44 24c3-3 6-6 9-11"/><path d="M14 30h36"/>'
   };
   const tabP = PER.includes(QS.get('p')) ? QS.get('p') : PER[0];
-  const big = x => `<a class="pc" href="${bUrl(x)}"><span class="pim">${x.img ? `<img src="img/${x.img}.jpg" alt="${esc(x.name)}" loading="lazy">` : `<span class="pna" style="background:${PCOL[pIdx(x)]}">Chưa có ảnh</span>`}${x.tb ? '<i class="pst" title="Công trình tiêu biểu">★ tiêu biểu</i>' : ''}</span><span class="pbd"><b>${esc(x.name)}</b><small>${esc([x.type, x.prov, x.year || x.nam].filter(Boolean).join(' · '))}</small>${x.kts ? `<small>KTS: ${esc(x.kts)}</small>` : ''}</span></a>`;
-  const draw = pp => {
-    const i = PER.indexOf(pp), Lp = L.filter(x => x.period === pp);
-    history.replaceState(null, '', `?${TBO ? 'tb=1&' : ''}p=${encodeURIComponent(pp)}`);
-    $('main').innerHTML = `<div class="ptab" role="tablist">${PER.map((q, k) => `<button role="tab" data-pt="${esc(q)}" aria-selected="${q === pp}" style="--c:${PCOL[k]}"><i></i>${esc(q)} <span>${L.filter(x => x.period === q).length}</span></button>`).join('')}</div>
-    <section class="pint" style="--c:${PCOL[i]}"><div><span class="pdt">${esc(PI[pp][0])}</span><h2>${esc(pp)}</h2></div><p>${esc(PI[pp][1])}</p><small>Tóm lược từ Báo cáo tổng hợp 2022–2026 (bối cảnh, đặc trưng giai đoạn). <a href="thuoc-tinh.html">Xem ma trận thuộc tính theo giai đoạn</a></small></section>
-    <p style="margin:6px 0 14px">${TBO ? `Đang xem ${L.length} hồ sơ thuộc danh mục 57 công trình tiêu biểu (Nhà thờ Phát Diệm có ở hai danh mục Truyền thống và Thuộc địa Pháp; Cà phê và Bar Gió và Nước được báo cáo gộp làm một; Trường học Hoa Rừng chính là Trường tiểu học Lũng Luông). <a href="cong-trinh.html?p=${encodeURIComponent(pp)}">Xem tất cả ${B.length} công trình</a>` : `<a href="cong-trinh.html?tb=1&p=${encodeURIComponent(pp)}">★ Chỉ xem 57 công trình tiêu biểu</a>`}</p>
-    <div class="pgrid">${Lp.map(big).join('') || '<div class="emp">Chưa có công trình.</div>'}</div>`;
+  let view = QS.get('v') === 'dm' ? 'dm' : 'tb';
+  const big = x => `<a class="pc" href="${bUrl(x)}"><span class="pim">${x.img ? `<img src="img/${x.img}.jpg" alt="${esc(x.name)}" loading="lazy">` : `<span class="pna" style="background:${PCOL[pIdx(x)]}">Chưa có ảnh</span>`}</span><span class="pbd"><b>${esc(x.name)}</b><small>${esc([x.type, x.prov, x.year || x.nam].filter(Boolean).join(' · '))}</small>${x.kts ? `<small>KTS: ${esc(x.kts)}</small>` : ''}</span></a>`;
+  const SRC = {
+    'Truyền thống': ['Niên đại', 'Danh mục công trình kiến trúc truyền thống quan trọng cần gìn giữ, bảo tồn: Báo cáo tổng hợp 2023 (phần 2), tr. 12–24. Báo cáo 2024 ghi 100 công trình; bảng gốc liệt kê 99 mục vì đánh số bỏ qua mục 2.8. Kiến trúc dân gian, không ghi người thiết kế.'],
+    'Thuộc địa Pháp': ['Năm XD – HT', 'Danh mục các công trình thời Pháp thuộc có giá trị cần bảo tồn ở Hà Nội, Hải Phòng, Huế, Đà Lạt và TP Hồ Chí Minh: Báo cáo tổng hợp 2023 (phần 2), tr. 37–60, lập theo các danh mục kiểm kê đã được địa phương phê duyệt (Hà Nội gồm 29 công trình công cộng và 222 biệt thự nhóm 1; Đà Lạt gồm 20 công trình và biệt thự nhà nước nhóm 2, ghi theo đơn vị đang sử dụng). Báo cáo 2024 tổng hợp 762 công trình theo danh mục địa phương.'],
+    'Miền Bắc 1954–86': ['Năm XD – HT', 'Danh mục các công trình xây dựng tại miền Bắc giai đoạn 1954–1986 (Hà Nội 41, các tỉnh, thành khác 8): Báo cáo tổng hợp 2023 (phần 2), tr. 181–184.'],
+    'Miền Nam 1954–86': ['Năm XD', 'Danh mục các công trình kiến trúc có giá trị của miền Nam 1954–1986: Báo cáo tổng hợp 2023 (phần 2), Bảng 1, tr. 215–217.'],
+    'Sau Đổi mới': ['Năm XD', 'Danh mục các công trình có giá trị nói chung từ năm 1986 đến nay: Báo cáo tổng hợp 2023 (phần 2), Bảng 1, tr. 249–256 (công trình được giới chuyên môn đánh giá cao, nhận giải thưởng uy tín, kế thừa đặc điểm truyền thống hoặc thích ứng tốt với tự nhiên). Bảng thống kê của báo cáo ghi 63 công trình; bảng danh mục liệt kê 103 mục. Phân nhóm theo cột Thể loại của báo cáo.']
   };
-  document.addEventListener('click', e => { const t = e.target.closest('[data-pt]'); if (t) draw(t.dataset.pt); });
+  let gsel = -1, q = '';
+  const dmRows = pp => {
+    const I = INV[pp], nq = norm(q);
+    return I.R.map((r, k) => [r, k]).filter(([r]) => (gsel < 0 || r[4] === gsel) && (!nq || norm(r[0] + ' ' + r[1] + ' ' + r[2] + ' ' + r[3]).includes(nq)));
+  };
+  const dmBody = pp => {
+    const I = INV[pp], R = dmRows(pp);
+    $('dmn').textContent = `${R.length} / ${I.R.length} công trình`;
+    $('dmb').innerHTML = R.map(([r], k) => { const b = r[5] ? B.find(x => x.id === r[5]) : null;
+      return `<tr${r[4] === I.G.indexOf('Bổ sung từ CSDL web') ? ' class="dmx"' : ''}><td class="n">${k + 1}</td><td>${b ? `<a href="${bUrl(b)}">${esc(r[0])}</a>${b.tb ? ' <span class="dms" title="Công trình tiêu biểu">★</span>' : ''}` : esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2]) || '<span class="dmd">—</span>'}</td><td class="y">${esc(r[3]) || '<span class="dmd">—</span>'}</td><td>${esc(I.G[r[4]])}</td></tr>`; }).join('') || '<tr><td colspan="6" class="emp">Không có công trình phù hợp.</td></tr>';
+  };
+  const draw = pp => {
+    const i = PER.indexOf(pp), Lp = ORDER.filter(x => x.period === pp), T = Lp.filter(x => x.tb), O = Lp.filter(x => !x.tb), I = INV[pp];
+    history.replaceState(null, '', `?p=${encodeURIComponent(pp)}${view === 'dm' ? '&v=dm' : ''}`);
+    $('main').innerHTML = `<div class="ptab" role="tablist">${PER.map((q2, k) => `<button role="tab" data-pt="${esc(q2)}" aria-selected="${q2 === pp}" style="--c:${PCOL[k]}"><i></i>${esc(q2)}</button>`).join('')}</div>
+    <section class="pint" style="--c:${PCOL[i]}"><div class="pih"><svg class="pico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" class="pbg"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICO[pp]}</g></svg><div><span class="pdt">${esc(PI[pp][0])}</span><h2>${esc(pp)}</h2></div></div><p>${esc(PI[pp][1])}</p><small>Tóm lược từ Báo cáo tổng hợp 2022–2026 (bối cảnh, đặc trưng giai đoạn). <a href="thuoc-tinh.html#gd">Xem ma trận thuộc tính theo giai đoạn</a></small></section>
+    <div class="stab" role="tablist" style="--c:${PCOL[i]}"><button role="tab" data-vw="tb" aria-selected="${view === 'tb'}">★ Các công trình tiêu biểu của giai đoạn <span>${T.length}</span></button><button role="tab" data-vw="dm" aria-selected="${view === 'dm'}">Danh mục các công trình khảo sát <span>${I.R.length}</span></button></div>
+    ${view === 'tb' ? `<p class="stl">${T.length} công trình của giai đoạn thuộc danh mục 57 công trình tiêu biểu được chọn khảo sát chuyên sâu (Báo cáo tổng hợp 2024).${pp === 'Truyền thống' || pp === 'Thuộc địa Pháp' ? ' Nhà thờ Phát Diệm có ở cả hai danh mục Truyền thống và Thuộc địa Pháp, hồ sơ xếp ở giai đoạn Truyền thống.' : ''}${pp === 'Sau Đổi mới' ? ' Cà phê và Bar Gió và Nước được báo cáo gộp làm một; Trường học Hoa Rừng chính là Trường tiểu học Lũng Luông.' : ''}</p>
+    <div class="pgrid">${T.map(big).join('') || '<div class="emp">Chưa có công trình.</div>'}</div>
+    ${O.length ? `<h3 class="sth">Hồ sơ khác của giai đoạn trong cơ sở dữ liệu · ${O.length}</h3><p class="stl">Công trình có hồ sơ trên web nhưng không thuộc danh mục 57 công trình tiêu biểu.</p><div class="pgrid">${O.map(big).join('')}</div>` : ''}`
+    : `<p class="stl">${esc(SRC[pp][1])} Tên có liên kết là công trình đã có hồ sơ trên web (★ là công trình tiêu biểu).</p>
+    <div class="dmf"><input id="dmq" type="search" placeholder="Tìm theo tên, địa điểm, kiến trúc sư, năm…" value="${esc(q)}" aria-label="Tìm trong danh mục"><div class="chips">${['Tất cả', ...I.G].map((g, k) => `<button class="chip" data-g="${k - 1}" aria-pressed="${gsel === k - 1}">${esc(g)} <span>${k ? I.R.filter(r => r[4] === k - 1).length : I.R.length}</span></button>`).join('')}</div><span id="dmn" class="dmn"></span></div>
+    <div class="tw dmw"><table class="dmt"><thead><tr><th>STT</th><th>Tên công trình</th><th>Địa điểm</th><th>Kiến trúc sư / tác giả</th><th>${SRC[pp][0]}</th><th>Nhóm</th></tr></thead><tbody id="dmb"></tbody></table></div>`}`;
+    if (view === 'dm') dmBody(pp);
+  };
+  let cur = tabP;
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-pt]'); if (t) { cur = t.dataset.pt; gsel = -1; q = ''; draw(cur); return; }
+    const v = e.target.closest('[data-vw]'); if (v) { view = v.dataset.vw; draw(cur); return; }
+    const g = e.target.closest('[data-g]'); if (g) { gsel = +g.dataset.g; document.querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', x === g)); dmBody(cur); }
+  });
+  document.addEventListener('input', e => { if (e.target.id === 'dmq') { q = e.target.value; dmBody(cur); } });
   draw(tabP);
 } else {
   document.title = b.name + ' – Kiến trúc Việt';

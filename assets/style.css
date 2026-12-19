@@ -368,3 +368,25 @@ main .crumb a{color:var(--pri)}
 #tiep-bien .ptab{margin-bottom:6px}
 .tt3 thead th{position:static}
 .ttab{display:flex;flex-direction:column;gap:12px;padding-top:10px}.ttab[hidden]{display:none}.ttab h2{font-size:24px}
+
+.pih{display:flex;align-items:center;gap:14px}.pico{width:64px;height:64px;flex:none;color:var(--c)}.pico .pbg{fill:color-mix(in srgb,var(--c) 12%,transparent);stroke:color-mix(in srgb,var(--c) 45%,transparent);stroke-width:1.5}
+.pint{grid-template-columns:260px 1fr}
+.stab{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 4px}
+.stab button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;min-height:44px;font:600 15px/1.2 var(--h);color:var(--mut);cursor:pointer}
+.stab button span{font-weight:500;font-size:13px;margin-left:4px}
+.stab button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+.stl{margin:10px 0 14px;color:var(--mut);font-size:14px;line-height:1.6;max-width:980px}
+.sth{font-size:20px;margin:34px 0 0}
+.dmf{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+.dmf input{max-width:460px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:15px var(--b)}
+.dmf .chips{display:flex;flex-wrap:wrap;gap:6px}.dmf .chip span{opacity:.7;font-size:12px}
+.dmn{font-size:13px;color:var(--mut)}
+.dmw{max-height:72vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.dmt{width:100%;border-collapse:collapse;font-size:14px}
+.dmt th{position:sticky;top:0;background:var(--card);text-align:left;font:600 13px var(--h);padding:10px 12px;border-bottom:1px solid var(--line);z-index:1}
+.dmt td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.dmt td.n{color:var(--mut);width:44px}.dmt td.y{white-space:nowrap}
+.dmt tbody tr:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.dmt a{font-weight:600}.dms{color:#B7791F}.dmd{color:var(--mut)}
+.dmx td{background:color-mix(in srgb,#B7791F 7%,transparent)}
+.dmt td:nth-child(2){min-width:240px;width:26%}.dmt td:nth-child(3){min-width:150px}
