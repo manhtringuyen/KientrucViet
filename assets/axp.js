@@ -54,7 +54,6 @@ function axPanel() {
 }
 function axUI() {
   $('axt').innerHTML = '<span>Loại hình</span>' + TYK.map(k => `<button class="chip" data-axt="${k}" aria-pressed="${AS.ty === k}">${esc(TYN[k])}</button>`).join('');
-  $('axv').innerHTML = `<span style="width:auto">Hoặc lọc theo vấn đề thiết kế</span><div class="row">${NEEDS.map(([k, l, ks]) => { const n = AX.filter(e => e.ty === AS.ty && ks.includes(e.k)).length; return `<button class="chip" data-axv="${k}" aria-pressed="${AS.v === k}" ${n ? '' : 'disabled style="opacity:.4"'}>${esc(l)} <span style="color:var(--mut)">${n}</span></button>`; }).join('')}</div>`;
   $('axg').innerHTML = '<span>Nhóm yếu tố</span>' + [1,2,3,4,5].map(g => { const n = AX.filter(e => e.ty === AS.ty && e.g === g).length; if (!n && !GL[AS.ty + '|' + g]) return ''; return `<button class="chip" data-axg="${g}" aria-pressed="${!AS.v && AS.g === g}" ${n ? '' : 'disabled style="opacity:.4"'}>${esc(grn(AS.ty, g))} <span style="color:var(--mut)">${n}</span></button>`; }).join('');
   axPanel();
 }
@@ -99,10 +98,9 @@ const kq = QS.get('k'), kty = QS.get('ty');
 const kx = kq ? AX.find(e => e.k === kq && (!kty || e.ty === kty)) || AX.find(e => e.k === kq) : null;
 const qv = QS.get('v');
 if (kx) axSel(kx.ty, kx.g, AX.indexOf(kx));
-else if (qv && NEEDS.some(n => n[0] === qv)) { AS.v = qv; axSel(TYK.includes(kty) ? kty : 'NO', 1, null, true); }
 else axSel(TYK.includes(kty) ? kty : 'NO', 1);
 axMatrix();
 
-if (location.hash === '#giai-phap' || kx || (qv && NEEDS.some(n => n[0] === qv))) gTab('giai-phap');
+if (location.hash === '#giai-phap' || kx || qv) gTab('giai-phap');
 
 }
