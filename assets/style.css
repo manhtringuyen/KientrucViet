@@ -400,3 +400,8 @@ main .crumb a{color:var(--pri)}
 .axl2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:none}
 .axl2 button[aria-pressed=true] code{color:var(--bg);opacity:.75}
 .axl2 code{min-width:0}
+
+#giai-phap .axd{margin:4px 0 8px}#giai-phap .axd>div{min-height:0;padding:16px 18px 16px 84px}#giai-phap .axd .ic{left:18px;top:18px;width:50px;height:50px}#giai-phap .axd h3{font-size:17px}#giai-phap .axd p{font-size:14px}
+#giai-phap .axx{margin-top:0}
+.axm .hmw{margin-top:2px}
+#giai-phap .axp .hd h3{font-size:21px}
