@@ -391,3 +391,12 @@ main .crumb a{color:var(--pri)}
 .dmx td{background:color-mix(in srgb,#B7791F 7%,transparent)}
 .dmt td:nth-child(2){min-width:240px;width:26%}.dmt td:nth-child(3){min-width:150px}
 .dmo{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+
+.gtab button{white-space:normal;text-align:left}
+#toan-canh[hidden],#giai-phap[hidden]{display:none}
+.axw2{grid-template-columns:1fr;gap:16px}
+.axl2{position:static;flex-direction:row;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.axl2 button{flex:none;min-height:42px;border-radius:999px;padding:8px 14px;max-width:none;gap:8px}
+.axl2 button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:none}
+.axl2 button[aria-pressed=true] code{color:var(--bg);opacity:.75}
+.axl2 code{min-width:0}
