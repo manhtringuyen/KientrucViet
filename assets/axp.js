@@ -6,7 +6,14 @@ const TYK = ['NO','TG','GD','HC','ND'];
 const ROM = {1:'I',2:'II',3:'III',4:'IV',5:'V'};
 const GRN0 = {1:'Mặt bằng tổng thể',2:'Không gian công năng',3:'Hình thức kiến trúc',4:'Vật liệu',5:'Trang trí'};
 const grn = (ty, g) => ROM[g] + ' · ' + (GL[ty + '|' + g] || GRN0[g]);
-const AS = { ty:'NO', g:1, i:null };
+const AS = { ty:'NO', g:1, i:null, v:null, hm:null };
+const FN = [['F1','Phù hợp yêu cầu công năng đương đại'],['F2','Phù hợp với văn hóa, xã hội và lối sống hiện đại'],['F3','Phù hợp với môi trường và phát triển bền vững'],['F4','Phù hợp với hình thái và xu hướng kiến trúc đương đại'],['F5','Khả năng ứng dụng công nghệ và chuyển hóa sáng tạo']];
+const NEEDS = [
+ ['nang','Chống nóng, che nắng',['hoagio','hien','mai','chuyentiep']],['gio','Thông gió tự nhiên',['gio','cua','hoagio','mo']],['mua','Che mưa, vùng đệm khí hậu',['chuyentiep','hien','mai']],['sang','Lấy sáng, kiểm soát chói',['cua','hoagio','dacrong']],
+ ['riengtu','Phân cấp riêng tư',['dalop','chuyentiep','phantan']],['linhhoat','Linh hoạt công năng',['dana','dachieu','mo']],['dinhhuong','Định hướng tiếp cận',['truc','dalop','canxung']],['morong','Mở rộng theo giai đoạn',['phantan','dachieu','santt']],['congdong','Không gian cộng đồng',['santt','chuyentiep','mo','dana']],
+ ['thiennhien','Gắn kết thiên nhiên',['thiennhien','mo','santt']],['diahinh','Thích ứng địa hình',['thiennhien','phantan','thaptang','dachieu']],['bansac','Bản sắc mặt đứng',['mai','hoavan','hien','hoagio']],['tyle','Tỷ lệ thân thiện',['thaptang','hien','mai','dacrong']],['trangnghiem','Biểu tượng, trang nghiêm',['canxung','truc','diemnhan','dalop']],['vatlieu','Vật liệu địa phương',['vatlieu']],['module','Mô-đun, lắp ghép',['dacrong','vatlieu']]];
+const hmCol = e => { const t = e.tot || 0; if (e.lv === 'Ưu tiên') return t >= 15 ? ['#15936B','#fff'] : t >= 14 ? ['#6CC3A0','#0B3B2B'] : ['#BFE5D2','#0B5E43']; return t >= 12 ? ['#E5B54C','#4A3003'] : t >= 11 ? ['#F3D58E','#5C3F04'] : ['#FBEFD5','#7A4F06']; };
+const fBars = e => e.f ? `<div class="fbar">${FN.map(([c, l], i) => `<span class="ft">${esc(l)}</span><code>${c}</code><span class="tr"><i style="width:${e.f[i] / 3 * 100}%;background:${e.f[i] >= 3 ? '#15936B' : e.f[i] >= 2 ? '#D49A1E' : '#C9621C'}"></i></span><span class="sc">${e.f[i]}/3</span>`).join('')}</div><div class="fsum"><span>Tổng điểm</span><b>${e.tot}/15 · ${esc(e.lv)}</b></div>` : '<p class="na">Chưa có điểm.</p>';
 const lvSty = lv => lv === 'Ưu tiên' ? 'background:#E3F4EC;color:#0B5E43' : lv ? 'background:#FBF1DE;color:#7A4F06' : 'background:var(--soft);color:var(--mut)';
 const lvDot = lv => lv === 'Ưu tiên' ? '#15936B' : lv ? '#D49A1E' : 'var(--line)';
 const PAST = ['Truyền thống','Thuộc địa Pháp','Miền Bắc 1954–86','Miền Nam 1954–86'];
@@ -23,11 +30,13 @@ function axCol(cls, t, img, ex, txt, extra, meta) {
   <div class="bd"><span class="t">${t}</span>${ex ? `<span class="ex">${esc(ex)}</span>` : ''}${meta ? `<span class="mt">${esc(meta)}</span>` : ''}${txt ? `<p>${esc(txt)}</p>` : `<p class="na">Báo cáo chưa mô tả riêng ở trục này.</p>`}${extra || ''}</div></div>`;
 }
 function axPanel() {
-  const L = AX.filter(e => e.ty === AS.ty && e.g === AS.g);
+  const nd = AS.v && NEEDS.find(n => n[0] === AS.v);
+  const L = nd ? AX.filter(e => e.ty === AS.ty && nd[2].includes(e.k)) : AX.filter(e => e.ty === AS.ty && e.g === AS.g);
   $('axl').innerHTML = L.map(e => `<button data-axi="${AX.indexOf(e)}" aria-pressed="${AS.i === AX.indexOf(e)}"><code>${esc(e.code)}</code><span>${esc(e.name)}</span><span class="dot" style="background:${lvDot(e.lv)}" title="${esc(e.lv || 'Chưa xếp mức')}"></span></button>`).join('') || '<div class="emp">Không có đặc trưng.</div>';
   const e = AX[AS.i]; if (!e) { $('axp').innerHTML = ''; return; }
   const P = axRefs(e, true), N2 = axRefs(e, false);
   $('axp').innerHTML = `<div class="hd"><h3>${esc(e.name)}</h3><span class="tag">Bảng ${esc(e.ty)}-0${e.g} · ${esc(e.code)}</span>${e.lv ? `<span class="lv" style="${lvSty(e.lv)}">${esc(e.lv)}</span>` : ''}</div>
+  ${e.f ? `<div class="axf">${FN.map(([c, l], i) => `<span title="${esc(l)}">${c} · ${e.f[i]}/3</span>`).join('')}<span style="font-weight:700">Tổng ${e.tot}/15</span></div>` : ''}
   ${e.gt ? `<p style="margin:0;font-size:15.5px"><b>Giá trị khai thác:</b> ${esc(e.gt)}</p>` : ''}
   <div class="ax3">
   ${axCol('c1', 'Truyền thống · nguyên lý khai thác', e.nli, '', e.nl || (e.ty === 'GD' ? 'Phiếu Giáo dục trong báo cáo không có cột nguyên lý khai thác riêng; xem giá trị khai thác ở trên.' : ''), P.length ? `<b style="font-size:12.5px;margin-top:4px">Trong CSDL · ${P.length} công trình trước 1986</b><div class="axr">${axRef(P.slice(0, 4))}</div>` : '')}
@@ -40,30 +49,45 @@ function axPanel() {
 }
 function axUI() {
   $('axt').innerHTML = '<span>Loại hình</span>' + TYK.map(k => `<button class="chip" data-axt="${k}" aria-pressed="${AS.ty === k}">${esc(TYN[k])}</button>`).join('');
-  $('axg').innerHTML = '<span>Nhóm yếu tố</span>' + [1,2,3,4,5].map(g => { const n = AX.filter(e => e.ty === AS.ty && e.g === g).length; if (!n && !GL[AS.ty + '|' + g]) return ''; return `<button class="chip" data-axg="${g}" aria-pressed="${AS.g === g}" ${n ? '' : 'disabled style="opacity:.4"'}>${esc(grn(AS.ty, g))} <span style="color:var(--mut)">${n}</span></button>`; }).join('');
+  $('axv').innerHTML = `<span style="width:auto">Hoặc lọc theo vấn đề thiết kế</span><div class="row">${NEEDS.map(([k, l, ks]) => { const n = AX.filter(e => e.ty === AS.ty && ks.includes(e.k)).length; return `<button class="chip" data-axv="${k}" aria-pressed="${AS.v === k}" ${n ? '' : 'disabled style="opacity:.4"'}>${esc(l)} <span style="color:var(--mut)">${n}</span></button>`; }).join('')}</div>`;
+  $('axg').innerHTML = '<span>Nhóm yếu tố</span>' + [1,2,3,4,5].map(g => { const n = AX.filter(e => e.ty === AS.ty && e.g === g).length; if (!n && !GL[AS.ty + '|' + g]) return ''; return `<button class="chip" data-axg="${g}" aria-pressed="${!AS.v && AS.g === g}" ${n ? '' : 'disabled style="opacity:.4"'}>${esc(grn(AS.ty, g))} <span style="color:var(--mut)">${n}</span></button>`; }).join('');
   axPanel();
 }
-function axSel(ty, g, i) {
-  AS.ty = ty; AS.g = g;
-  const L = AX.filter(e => e.ty === ty && e.g === g);
+function axSel(ty, g, i, keepV) {
+  AS.ty = ty; AS.g = g; if (!keepV) AS.v = null;
+  const nd = AS.v && NEEDS.find(n => n[0] === AS.v);
+  const L = nd ? AX.filter(e => e.ty === ty && nd[2].includes(e.k)) : AX.filter(e => e.ty === ty && e.g === g);
   AS.i = i != null ? i : (L.length ? AX.indexOf(L.find(e => e.lv === 'Ưu tiên') || L[0]) : null);
   axUI();
 }
 function axMatrix() {
   const rows = CK.filter(c => AX.some(e => e.k === c[0]));
-  $('axm').innerHTML = `<table><thead><tr><th>Đặc trưng</th>${TYK.map(k => `<th>${esc(TYN[k])}</th>`).join('')}</tr></thead><tbody>${rows.map(c => `<tr><td>${esc(c[1])}</td>${TYK.map(k => { const e = AX.find(x => x.k === c[0] && x.ty === k); return `<td>${e ? `<button data-axj="${AX.indexOf(e)}" style="${lvSty(e.lv)}">${esc(e.lv || 'Có')}</button>` : '<span style="color:var(--mut)">—</span>'}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+  $('axm').innerHTML = `<table><thead><tr><th>Đặc trưng</th>${TYK.map(k => `<th>${esc(TYN[k])}</th>`).join('')}</tr></thead><tbody>${rows.map(c => `<tr><td>${esc(c[1])}</td>${TYK.map(k => { const e = AX.find(x => x.k === c[0] && x.ty === k); if (!e) return '<td class="hm na">—</td>'; const [bg, fg] = hmCol(e), j = AX.indexOf(e); return `<td class="hm"><button data-hm="${j}" aria-pressed="${AS.hm === j}" style="background:${bg};color:${fg}" title="${esc(e.name)} · ${esc(TYN[k])}: ${e.tot}/15 · ${esc(e.lv)}"><b>${e.tot ?? '–'}</b><small>${e.lv === 'Ưu tiên' ? 'Ưu tiên' : 'Có điều kiện'}</small></button></td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
+  hmDetail();
+}
+function hmDetail() {
+  const e = AX[AS.hm];
+  $('hmd').innerHTML = !e ? `<h4>Điểm đánh giá theo 5 tiêu chí</h4><p style="margin:0;color:var(--mut);font-size:14px">Bấm vào một ô trong ma trận để xem điểm F1–F5 của đặc trưng đó trong loại hình tương ứng.</p><p style="margin:0;font-size:13px;color:var(--mut)">Thang 0–3 mỗi tiêu chí, tối đa 15 điểm. 13–15: Ưu tiên chọn; 10–12: Vận dụng có điều kiện; dưới 10 hoặc F1/F5 &lt; 2: Loại. Riêng Hành chính: Ưu tiên 14–15, Có điều kiện 13.</p>`
+  : `<div class="meta"><span class="tag">${esc(TYN[e.ty])} · ${esc(e.ty)}-0${e.g} · ${esc(e.code)}</span><span class="lv" style="${lvSty(e.lv)}">${esc(e.lv)}</span></div><h4>${esc(e.name)}</h4>${fBars(e)}
+  <button class="chip" data-axj="${AS.hm}" style="align-self:flex-start;margin-top:4px">Xem giải pháp khai thác – phát huy – sáng tạo ↓</button>
+  <small style="color:var(--mut)">Nguồn: Báo cáo tổng hợp 2026, Chương V, bảng đánh giá đặc trưng loại hình ${esc(TYN[e.ty])}.</small>`;
 }
 document.addEventListener('click', e => {
   const el = e.target.closest('button'); if (!el) return;
   const d = el.dataset;
-  if (d.axt) axSel(d.axt, AX.find(x => x.ty === d.axt).g);
+  if (d.axt) { const v = AS.v; axSel(d.axt, AX.find(x => x.ty === d.axt).g, null, true); if (v && !AX.some(e => e.ty === d.axt && NEEDS.find(n => n[0] === v)[2].includes(e.k))) axSel(d.axt, AS.g); }
   else if (d.axg) axSel(AS.ty, +d.axg);
   else if (d.axi) { AS.i = +d.axi; axPanel(); }
-  else if (d.axj) { const x = AX[+d.axj]; axSel(x.ty, x.g, +d.axj); $('axt').scrollIntoView({behavior:'smooth'}); }
+  else if (d.axj) { const x = AX[+d.axj]; axSel(x.ty, x.g, +d.axj); $('giai-phap').scrollIntoView({behavior:'smooth'}); }
+  else if (d.hm) { AS.hm = +d.hm; axMatrix(); }
+  else if (d.axv) { AS.v = AS.v === d.axv ? null : d.axv; axSel(AS.ty, AS.g, null, true); }
 });
 const kq = QS.get('k'), kty = QS.get('ty');
 const kx = kq ? AX.find(e => e.k === kq && (!kty || e.ty === kty)) || AX.find(e => e.k === kq) : null;
-if (kx) axSel(kx.ty, kx.g, AX.indexOf(kx)); else axSel('NO', 1);
+const qv = QS.get('v');
+if (kx) axSel(kx.ty, kx.g, AX.indexOf(kx));
+else if (qv && NEEDS.some(n => n[0] === qv)) { AS.v = qv; axSel(TYK.includes(kty) ? kty : 'NO', 1, null, true); }
+else axSel(TYK.includes(kty) ? kty : 'NO', 1);
 axMatrix();
 
 }

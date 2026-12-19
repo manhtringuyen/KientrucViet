@@ -278,3 +278,76 @@ main .crumb a{color:var(--pri)}
 .ncb .ax3{margin-top:4px}
 .nco{border:1px dashed var(--line);border-radius:14px;padding:14px}
 @media (max-width:820px){.ncb .ax3{grid-template-columns:1fr}}
+
+/* Hồ sơ công trình – tab giai đoạn */
+.ptab{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:28px}
+.ptab button{flex:none;display:flex;align-items:center;gap:8px;border:0;background:none;padding:12px 16px;font:600 15px/1.2 var(--h);color:var(--mut);border-bottom:3px solid transparent;min-height:48px;cursor:pointer}
+.ptab button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.ptab button span{font-weight:500;font-size:13px;color:var(--mut)}
+.ptab button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--c)}
+.pint{margin:18px 0 4px;padding:20px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);display:grid;grid-template-columns:220px 1fr;gap:6px 24px}
+.pint h2{font-size:26px;margin:4px 0 0}.pint .pdt{font-size:13px;color:var(--c);font-weight:700}
+.pint p{margin:0;font-size:15.5px;line-height:1.65}.pint small{grid-column:2;color:var(--mut);font-size:12.5px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;padding-bottom:48px}
+.pc{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.pc:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.pim{position:relative;aspect-ratio:4/3;display:block;background:var(--soft);overflow:hidden}
+.pim img{width:100%;height:100%;object-fit:cover;display:block}
+.pna{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#fff;opacity:.85;font-size:14px}
+.pst{position:absolute;top:10px;left:10px;font-style:normal;font-size:12px;font-weight:700;background:#fff4d6;color:#7a5600;border:1px solid #e0a82a;border-radius:999px;padding:3px 9px}
+.pbd{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px}.pbd b{font-size:16px;line-height:1.3}.pbd small{color:var(--mut);font-size:12.5px}
+@media (max-width:760px){.pint{grid-template-columns:1fr}.pint small{grid-column:1}}
+
+/* Các giải pháp ứng dụng – heatmap */
+.axm{margin-top:8px}.axx{margin-top:40px;display:flex;flex-direction:column;gap:14px}.axx h3{font-size:20px}
+.hmleg{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--mut);margin:0 0 10px}.hmleg span{display:flex;gap:5px;align-items:center}.hmleg i{width:16px;height:12px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.06)}
+.hmw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:18px;align-items:start}
+.axm td.hm{padding:0;text-align:center}
+.axm td.hm button{width:100%;min-height:42px;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:700;cursor:pointer}
+.axm td.hm button b{font-size:15px;line-height:1}.axm td.hm button small{font-size:10.5px;font-weight:600;opacity:.85}
+.axm td.hm button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}
+.axm td.hm.na{color:var(--mut);background:var(--card)}
+.hmd{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.hmd h4{font:700 18px/1.3 var(--h);margin:0}.hmd .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.fbar{display:grid;grid-template-columns:34px 1fr 48px;gap:4px 10px;align-items:center;font-size:13.5px}
+.fbar .ft{grid-column:1/-1;color:var(--mut);font-size:12.5px;margin-top:4px}
+.fbar code{font:700 13px var(--h)}.fbar .tr{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.fbar .tr i{display:block;height:100%;border-radius:6px}
+.fbar .sc{font-weight:700;text-align:right}
+.fsum{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;font-size:14px}
+.axf{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.axf span{font-size:12px;background:var(--soft);border-radius:999px;padding:3px 9px}
+@media (max-width:980px){.hmw{grid-template-columns:1fr}.hmd{position:static}}
+
+/* Ba bước: biểu tượng & khoảng cách (12/2026) */
+.axd{gap:14px;border:0;border-radius:0;overflow:visible;margin:10px 0 34px}
+.axd>div{border:1px solid var(--line)!important;border-radius:18px;padding:22px 22px 20px 92px;min-height:150px;overflow:hidden}
+.axd>div::before{height:4px}
+.axd .ic{position:absolute;left:20px;top:22px;width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.axd .ic svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.axd .a1 .ic{background:color-mix(in srgb,#C9621C 16%,transparent);color:#E07A34}
+.axd .a2 .ic{background:color-mix(in srgb,#B58A12 18%,transparent);color:#D4A62A}
+.axd .a3 .ic{background:color-mix(in srgb,#15936B 18%,transparent);color:#22B385}
+.axd h3{font-size:19px;line-height:1.25}.axd p{line-height:1.6}
+.axd>div:not(:last-child)::after{content:"→";position:absolute;right:-2px;top:50%;transform:translate(50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:none}
+.axx .row{gap:10px}.axx .row+.row{margin-top:10px}
+#axt{padding-bottom:14px;border-bottom:1px dashed var(--line)}
+@media (max-width:900px){.axd{grid-template-columns:1fr}.axd>div{min-height:0}}
+
+/* Các thuộc tính truyền thống */
+.ttn{display:flex;flex-wrap:wrap;gap:8px}.ttn a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.tts{display:flex;flex-direction:column;gap:12px;padding-top:30px;border-top:1px solid var(--line);margin-top:10px;scroll-margin-top:80px}
+.tts h2{font-size:24px}.ttl{margin:0;color:var(--mut);font-size:14.5px;max-width:900px}
+.ttm table{border-collapse:collapse;width:100%;font-size:13px;background:var(--card)}
+.ttm th,.ttm td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.ttm th{font:600 12px var(--h);background:var(--soft);position:sticky;top:0}
+.ttm td.g{background:var(--soft);font:700 12px var(--h);letter-spacing:.04em}
+.ttm td.c{padding:0;text-align:center;width:13%}
+.ttm td.c button{width:100%;min-height:34px;border:0;font-weight:700;font-size:13px;cursor:pointer;border-radius:0}
+.ttm td.c button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:-3px}
+.ttm .pd{font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 6px;margin-left:6px}
+.tt3 td{vertical-align:top;font-size:13.5px;min-width:190px}.tt3 td small{display:block;color:var(--mut);font-style:italic;margin-top:4px}
+.ttnote{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px}
+.hmd ul{margin:0;padding-left:18px;font-size:14px}.hmd li{margin:2px 0}
+
+.axm td.hm button small{white-space:nowrap;font-size:9.5px;letter-spacing:-.01em}
+.hmw{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}
+.pbd small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
