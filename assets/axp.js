@@ -7,6 +7,7 @@ const ROM = {1:'I',2:'II',3:'III',4:'IV',5:'V'};
 const GRN0 = {1:'Mặt bằng tổng thể',2:'Không gian công năng',3:'Hình thức kiến trúc',4:'Vật liệu',5:'Trang trí'};
 const grn = (ty, g) => ROM[g] + ' · ' + (GL[ty + '|' + g] || GRN0[g]);
 const AS = { ty:'NO', g:1, i:null, v:null, hm:null };
+const FS = ['Công năng','Văn hóa – lối sống','Môi trường – bền vững','Hình thái – xu hướng','Công nghệ – sáng tạo'];
 const FN = [['F1','Phù hợp yêu cầu công năng đương đại'],['F2','Phù hợp với văn hóa, xã hội và lối sống hiện đại'],['F3','Phù hợp với môi trường và phát triển bền vững'],['F4','Phù hợp với hình thái và xu hướng kiến trúc đương đại'],['F5','Khả năng ứng dụng công nghệ và chuyển hóa sáng tạo']];
 const NEEDS = [
  ['nang','Chống nóng, che nắng',['hoagio','hien','mai','chuyentiep']],['gio','Thông gió tự nhiên',['gio','cua','hoagio','mo']],['mua','Che mưa, vùng đệm khí hậu',['chuyentiep','hien','mai']],['sang','Lấy sáng, kiểm soát chói',['cua','hoagio','dacrong']],
@@ -15,6 +16,19 @@ const NEEDS = [
 const HARD = e => !!e.ns;
 const lvShow = e => HARD(e) ? 'Khó áp dụng' : e.lv;
 const TYC = {NO:'#15936B',TG:'#A9770F',GD:'#1D7A8A',HC:'#4A6A93',ND:'#5F7F2C'};
+
+/* Năm tiêu chí F1–F5: nội dung đánh giá theo từng loại hình (BC 2026, Chương V, Bảng 2) */
+const FCR = {"NO": {"src": "Bảng 2, tr. 148–149", "c": ["Đáp ứng nhu cầu sinh hoạt, tiện nghi, riêng tư và khả năng thích ứng với những thay đổi trong sử dụng không gian ở.", "Tương thích với cấu trúc gia đình, lối sống, thói quen sinh hoạt và nhu cầu cư trú hiện nay.", "Thích ứng khí hậu, mật độ đô thị, điều kiện khu đất và yêu cầu tiết kiệm năng lượng, tài nguyên.", "Tương thích với quy mô, bố cục, tổ chức không gian và hình thức nhà ở hiện đại.", "Có thể ứng dụng vật liệu, kỹ thuật và công nghệ mới để tạo giải pháp nhà ở khả thi, hiệu quả và sáng tạo."]}, "TG": {"src": "Bảng 2, tr. 172–173", "n": {"0": "Phù hợp với yêu cầu công năng và hoạt động tôn giáo – tín ngưỡng đương đại", "1": "Phù hợp với văn hóa, xã hội và đời sống tín ngưỡng hiện đại"}, "c": ["Đáp ứng chức năng thờ tự, thực hành nghi lễ, sinh hoạt tôn giáo, hành hương và các hoạt động cộng đồng; bảo đảm sự phù hợp giữa tổ chức không gian với yêu cầu sử dụng hiện nay.", "Tương thích với truyền thống văn hóa, phong tục, tập quán, tín ngưỡng và bản sắc cộng đồng; duy trì các giá trị văn hóa tâm linh, tính kế thừa và sự gắn kết xã hội.", "Thích ứng với điều kiện khí hậu, địa hình, cảnh quan tự nhiên; khai thác hợp lý vật liệu, năng lượng và tài nguyên; bảo đảm sự hài hòa giữa công trình với môi trường sinh thái.", "Có khả năng vận dụng, điều chỉnh hình thái kiến trúc, tổ chức không gian, tỷ lệ, hình khối, cấu trúc và ngôn ngữ kiến trúc phù hợp với bối cảnh, quy mô và yêu cầu thiết kế hiện nay.", "Có khả năng ứng dụng vật liệu, kỹ thuật, công nghệ xây dựng và giải pháp thiết kế mới để kế thừa, tái diễn giải các đặc trưng kiến trúc truyền thống; bảo đảm tính khả thi, hiệu quả và phù hợp với yêu cầu bảo tồn."]}, "GD": {"src": "Bảng 2, tr. 202", "c": ["Đánh giá mức độ đáp ứng hoạt động dạy học, nghiên cứu, giao tiếp, an toàn và khả năng tổ chức không gian giáo dục linh hoạt.", "Tương thích với văn hóa học đường, nhu cầu giao tiếp, sinh hoạt cộng đồng, đặc điểm người học và giá trị bản sắc địa phương.", "Thích ứng khí hậu, điều kiện khu đất, cảnh quan; hỗ trợ thông gió, chiếu sáng tự nhiên và sử dụng tiết kiệm năng lượng, tài nguyên.", "Tương thích với quy mô, cấp học, bố cục khuôn viên, tổ chức không gian và hình thức kiến trúc giáo dục đương đại.", "Có thể ứng dụng vật liệu, kỹ thuật và công nghệ mới để chuyển hóa đặc trưng thành giải pháp kiến trúc giáo dục khả thi, hiệu quả và sáng tạo."]}, "HC": {"src": "Bảng 2, tr. 221", "c": ["Đáp ứng mô hình hoạt động và cơ cấu tổ chức của các cơ quan hành chính.", "Đáp ứng nhu cầu giao tiếp giữa người dân và chính quyền, theo xu hướng dân chủ, công khai minh bạch, dễ tiếp cận.", "Đáp ứng với cách tiếp cận thiết kế công trình xanh và phát triển bền vững đương đại và tính thân thiện thiên nhiên của truyền thống.", "Có hình thức kiến trúc, kết cấu, vật liệu trang trí phản ánh tính thời đại.", "Áp dụng các công nghệ mới (xanh, bền vững, địa phương) trong giải pháp kiến trúc."]}, "ND": {"src": "Bảng 2, tr. 243", "c": ["Đáp ứng nhu cầu sinh hoạt, tiện nghi, riêng tư và khả năng thích ứng với những thay đổi trong sử dụng không gian nghỉ dưỡng.", "Tương thích với cấu trúc gia đình, lối sống, thói quen sinh hoạt và nhu cầu nghỉ dưỡng hiện nay.", "Thích ứng khí hậu, mật độ đô thị, điều kiện khu đất và yêu cầu tiết kiệm năng lượng, tài nguyên.", "Tương thích với quy mô, bố cục, tổ chức không gian và hình thức công trình nghỉ dưỡng hiện đại.", "Có thể ứng dụng vật liệu, kỹ thuật và công nghệ mới để tạo giải pháp công trình nghỉ dưỡng khả thi, hiệu quả và sáng tạo."]}};
+let FCT = 'NO';
+function fcr(ty) {
+  if (ty) FCT = ty; const d = FCR[FCT], n = d.n || {};
+  $('fcr').innerHTML = `<div class="fh"><h3>Năm tiêu chí đánh giá F1–F5</h3><div class="ft">${TYK.map(k => `<button class="chip" data-fct="${k}" aria-pressed="${k === FCT}" style="--tc:${TYC[k]}">${esc(TYN[k])}</button>`).join('')}</div></div>
+  <p>Mỗi đặc trưng được chấm theo 5 tiêu chí, nội dung đánh giá cụ thể cho từng loại hình. Đang xem: <b>${esc(TYN[FCT])}</b> (Báo cáo tổng hợp 2026, Chương V, ${esc(d.src)}).</p>
+  <ol>${FN.map(([c, l], i) => `<li style="--tc:${TYC[FCT]}"><b>${c}</b><span><strong>${esc(n[i] || l)}</strong>${esc(d.c[i])}</span></li>`).join('')}</ol>
+  <div class="fsc"><span><b>0</b> Không phù hợp với yêu cầu hiện nay hoặc không có cơ sở ứng dụng</span><span><b>1</b> Phù hợp thấp; giá trị chủ yếu mang tính lịch sử, hình thức hoặc khó vận dụng</span><span><b>2</b> Phù hợp có điều kiện; cần điều chỉnh, cải biến hoặc phụ thuộc bối cảnh</span><span><b>3</b> Phù hợp cao; có giá trị thực tiễn rõ ràng và khả năng phát triển</span></div>
+  <p class="fnote">Tổng điểm = F1 + F2 + F3 + F4 + F5 (tối đa 15). Đề xuất của báo cáo: 13–15 ưu tiên chọn; 10–12 vận dụng có điều kiện; 0–9 loại khỏi danh mục ưu tiên; không chọn đặc trưng có F1 hoặc F5 dưới 2. Riêng Hành chính, kết quả xếp 14–15 ưu tiên, 13 có điều kiện, 11–12 loại.</p>`;
+}
+document.addEventListener('click', ev => { const b = ev.target.closest('[data-fct]'); if (b) fcr(b.dataset.fct); });
 const mix = (h, a) => { const n = parseInt(h.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, f = c => Math.round(255 - (255 - c) * a); return `rgb(${f(r)},${f(g)},${f(b)})`; };
 const hmCol = (e, k) => { const c = TYC[k] || '#15936B', l = lvShow(e); return l === 'Ưu tiên' ? [c, '#fff'] : l === 'Khó áp dụng' ? [mix(c, .09), 'var(--mut)'] : [mix(c, .34), '#15201B']; };
 const B3 = (AXD.B3 || []).map(b => ({ ...b, ns: true, name: (CK.find(c => c[0] === b.k) || [, b.k])[1] }));
@@ -42,7 +56,7 @@ function axPanel() {
   const e = AX[AS.i]; if (!e) { $('axp').innerHTML = ''; return; }
   const P = axRefs(e, true), N2 = axRefs(e, false);
   $('axp').innerHTML = `<div class="hd"><h3>${esc(e.name)}</h3><span class="tag">Bảng ${esc(e.ty)}-0${e.g} · ${esc(e.code)}</span>${e.lv ? `<span class="lv" style="${lvSty(lvShow(e))}">${esc(lvShow(e))}</span>` : ''}</div>${e.nb ? `<p class="na" style="margin:0">${esc(e.nb)}</p>` : ''}
-  ${e.f ? `<div class="axf">${FN.map(([c, l], i) => `<span title="${esc(l)}">${c} · ${e.f[i]}/3</span>`).join('')}<span style="font-weight:700">Tổng ${e.tot}/15</span></div>` : ''}
+  ${e.f ? `<div class="axf">${FN.map(([c, l], i) => `<span title="${esc(l)}"><b>${c}</b> ${esc(FS[i])} · ${e.f[i]}/3</span>`).join('')}<span style="font-weight:700">Tổng ${e.tot}/15</span></div>` : ''}
   ${e.gt ? `<p style="margin:0;font-size:15.5px"><b>Giá trị khai thác:</b> ${esc(e.gt)}</p>` : ''}
   <div class="ax3">
   ${axCol('c1', 'Truyền thống · nguyên lý khai thác', e.nli, '', e.nl || (e.ty === 'GD' ? 'Phiếu Giáo dục trong báo cáo không có cột nguyên lý khai thác riêng; xem giá trị khai thác ở trên.' : ''), P.length ? `<b style="font-size:12.5px;margin-top:4px">Trong CSDL · ${P.length} công trình trước 1986</b><div class="axr">${axRef(P.slice(0, 4))}</div>` : '')}
@@ -59,7 +73,7 @@ function axUI() {
   axPanel();
 }
 function axSel(ty, g, i, keepV) {
-  AS.ty = ty; AS.g = g; if (!keepV) AS.v = null;
+  AS.ty = ty; AS.g = g; if (!keepV) AS.v = null; fcr(ty);
   const nd = AS.v && NEEDS.find(n => n[0] === AS.v);
   const L = nd ? AX.filter(e => e.ty === ty && nd[2].includes(e.k)) : AX.filter(e => e.ty === ty && e.g === g);
   AS.i = i != null ? i : (L.length ? AX.indexOf(L.find(e => e.lv === 'Ưu tiên' && !HARD(e)) || L[0]) : null);
@@ -75,7 +89,7 @@ function axMatrix() {
 }
 function hmDetail() {
   const e = AS.hm == null ? null : cellE(AS.hm);
-  if (!e) { $('hmd').innerHTML = `<h4>Điểm đánh giá theo 5 tiêu chí</h4><p style="margin:0;color:var(--mut);font-size:14px">Bấm vào một ô trong ma trận để xem điểm F1–F5 của đặc trưng đó trong loại hình tương ứng.</p><p style="margin:0;font-size:13px;color:var(--mut)">Thang 0–3 mỗi tiêu chí, tối đa 15 điểm. Báo cáo xếp 13–15: Ưu tiên chọn; 10–12: Vận dụng có điều kiện; dưới 10 hoặc F1/F5 &lt; 2: Loại (riêng Hành chính: Ưu tiên 14–15, Có điều kiện 13). Ngưỡng điểm khác nhau giữa các loại hình, nên mỗi cột (loại hình) có một màu riêng và độ đậm theo mức báo cáo xếp: đậm là Ưu tiên, vừa là Có điều kiện, nhạt là Khó áp dụng (báo cáo không chọn cho loại hình đó). Không so sánh màu giữa các cột.</p>`; return; }
+  if (!e) { $('hmd').innerHTML = `<h4>Điểm đánh giá theo 5 tiêu chí</h4><p style="margin:0;color:var(--mut);font-size:14px">Bấm vào một ô trong ma trận để xem điểm F1–F5 của đặc trưng đó trong loại hình tương ứng.</p><p style="margin:0;font-size:13px;color:var(--mut)">Nội dung F1–F5 của từng loại hình ghi ở khung “Năm tiêu chí đánh giá” phía trên. Thang 0–3 mỗi tiêu chí, tối đa 15 điểm. Báo cáo xếp 13–15: Ưu tiên chọn; 10–12: Vận dụng có điều kiện; dưới 10 hoặc F1/F5 &lt; 2: Loại (riêng Hành chính: Ưu tiên 14–15, Có điều kiện 13). Ngưỡng điểm khác nhau giữa các loại hình, nên mỗi cột (loại hình) có một màu riêng và độ đậm theo mức báo cáo xếp: đậm là Ưu tiên, vừa là Có điều kiện, nhạt là Khó áp dụng (báo cáo không chọn cho loại hình đó). Không so sánh màu giữa các cột.</p>`; return; }
   const note = e.ns ? `<p style="margin:0;font-size:13px;color:var(--mut)">Báo cáo chấm điểm ở Bảng 3 (đánh giá khả năng vận dụng) nhưng không chọn đặc trưng này cho loại hình ${esc(TYN[e.ty])}, nên không có bảng giải pháp.</p>`
     : (e.b3 ? `<p style="margin:0;font-size:13px;color:var(--mut)">Điểm lấy theo Bảng 4 (đặc trưng được chọn). Bảng 3 của báo cáo ghi ${e.b3[0].map((v, i) => 'F' + (i + 1) + ' ' + v).join(', ')} · tổng ${e.b3[1]}/15.</p>` : '')
      ;
@@ -91,7 +105,7 @@ document.addEventListener('click', e => {
   else if (d.axi) { AS.i = +d.axi; axPanel(); }
   else if (d.axj) { const x = AX[+d.axj]; axSel(x.ty, x.g, +d.axj); gTab('giai-phap'); $('giai-phap').scrollIntoView({behavior:'smooth'}); }
   else if (d.gt) gTab(d.gt);
-  else if (d.hm) { AS.hm = d.hm[0] === 'b' ? d.hm : +d.hm; axMatrix(); }
+  else if (d.hm) { AS.hm = d.hm[0] === 'b' ? d.hm : +d.hm; axMatrix(); const ce = cellE(AS.hm); if (ce) fcr(ce.ty); }
   else if (d.axv) { AS.v = AS.v === d.axv ? null : d.axv; axSel(AS.ty, AS.g, null, true); }
 });
 function gTab(t) { document.querySelectorAll('[data-gt]').forEach(b => b.setAttribute('aria-selected', b.dataset.gt === t)); $('toan-canh').hidden = t !== 'toan-canh'; $('giai-phap').hidden = t !== 'giai-phap'; history.replaceState(null, '', location.search + '#' + t); }
