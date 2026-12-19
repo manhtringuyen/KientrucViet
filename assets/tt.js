@@ -67,7 +67,7 @@ function m3() {
 }
 document.addEventListener('click', e => {
   const el = e.target.closest('button'); if (!el) return; const d = el.dataset;
-  if (d.tab) { document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === el)); $('tab-gd').hidden = d.tab !== 'gd'; $('tab-tl').hidden = d.tab !== 'tl'; return; }
+  if (d.tab) { document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === el)); ['ch','gd','tl'].forEach(k => $('tab-' + k).hidden = d.tab !== k); history.replaceState(null, '', '#' + d.tab); return; }
   if (d.s1) { S.src = d.s1; S.c1 = null; m1(); }
   else if (d.t1) { S.ty = d.t1; S.c1 = null; m1(); }
   else if (d.c1) { S.c1 = d.c1; m1(); }
@@ -75,4 +75,5 @@ document.addEventListener('click', e => {
   else if (d.c2) { S.c2 = d.c2; m2(); }
 });
 m3(); m1(); m2();
+const h0 = location.hash.slice(1); if (['gd','tl'].includes(h0)) document.querySelector(`[data-tab=${h0}]`).click();
 }
