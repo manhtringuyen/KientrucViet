@@ -108,9 +108,9 @@ function compare() {
 }
 
 const SCN = [
- { k:'kts', t:'Tôi đang thiết kế', d:'Nhà ở · Miền Bắc 1954–86', title:'Kịch bản kiến trúc sư', steps:['Chọn thể loại “Nhà ở”','Chọn giai đoạn “Miền Bắc 1954–86”','Đọc khung “Gợi ý cho công trình sẽ xây”','Mở một công trình để xem đủ thuộc tính'], set(){ S.t.add('Nhà ở'); S.p.add('Miền Bắc 1954–86'); } },
- { k:'nc', t:'Tôi đang nghiên cứu', d:'Hành lang mở có mái × giai đoạn', title:'Kịch bản nhà nghiên cứu', steps:['Chọn thuộc tính “Hành lang mở có mái”','Chuyển sang hiển thị “Ma trận”','Bấm một ô để khoanh nhóm công trình','So sánh 2–4 công trình'], set(){ S.grp='II · Mặt bằng, không gian'; S.a.add('Hành lang mở có mái'); S.view='mx'; } },
- { k:'cc', t:'Tôi muốn khám phá', d:'Tôn giáo · Nam Bộ', title:'Kịch bản người quan tâm', steps:['Chọn thể loại “Tôn giáo – tín ngưỡng”','Chọn vùng “Nam Bộ”','Xem theo “Dòng thời gian”','Mở chùa Kh’leang'], set(){ S.t.add('Tôn giáo – tín ngưỡng'); S.r.add('Nam Bộ'); S.view='time'; } }
+ { k:'kts', t:'Tôi đang thiết kế', who:'Dành cho kiến trúc sư', how:['Thể loại công trình','Vùng miền địa lý'], ex:'Nhà ở + Bắc Bộ', title:'Kịch bản kiến trúc sư: Thể loại công trình + Vùng miền địa lý', steps:['Chọn thể loại công trình định thiết kế, ví dụ “Nhà ở”','Chọn vùng miền địa lý nơi xây dựng, ví dụ “Bắc Bộ”','Đọc khung “Gợi ý cho công trình sẽ xây”: các thuộc tính phổ biến của nhóm công trình này','Mở một công trình để xem đủ thuộc tính và hồ sơ phân tích'], set(){ S.t.add('Nhà ở'); S.r.add('Bắc Bộ'); } },
+ { k:'nc', t:'Tôi đang nghiên cứu', who:'Dành cho nhà nghiên cứu', how:['Thuộc tính kiến trúc','Giai đoạn'], ex:'Hành lang mở có mái + 5 giai đoạn', title:'Kịch bản nhà nghiên cứu: Thuộc tính kiến trúc + Giai đoạn', steps:['Chọn một thuộc tính kiến trúc, ví dụ “Hành lang mở có mái”','Xem dạng “Ma trận”: thuộc tính xếp theo từng giai đoạn','Bấm một ô để lọc công trình của giai đoạn đó','Đánh dấu 2–4 công trình để so sánh'], set(){ S.grp='II · Mặt bằng, không gian'; S.a.add('Hành lang mở có mái'); S.view='mx'; } },
+ { k:'cc', t:'Tôi muốn khám phá', who:'Dành cho người quan tâm', how:['Thể loại công trình','Vùng miền địa lý'], ex:'Công trình tôn giáo + Nam Bộ', title:'Kịch bản người quan tâm: Công trình tôn giáo + Vùng miền địa lý', steps:['Chọn thể loại “Tôn giáo – tín ngưỡng”','Chọn vùng miền địa lý, ví dụ “Nam Bộ”','Xem theo “Dòng thời gian” để thấy công trình qua các giai đoạn','Mở một công trình, ví dụ chùa Kh’leang'], set(){ S.t.add('Tôn giáo – tín ngưỡng'); S.r.add('Nam Bộ'); S.view='time'; } }
 ];
 function reset() { S.q=''; $('q').value=''; ['t','p','r','a'].forEach(k => S[k].clear()); S.and=true; S.view='grid'; }
 function runScn(k) {
@@ -118,7 +118,7 @@ function runScn(k) {
   $('guide').hidden = false; $('gt').textContent = s.title; $('gs').innerHTML = s.steps.map(x => `<li>${esc(x)}</li>`).join('');
   render(); $('tim-kiem').scrollIntoView({ behavior: 'smooth' });
 }
-$('scn').innerHTML = SCN.map(s => `<button data-scn="${s.k}"><b>${s.t}</b><small>${s.d}</small></button>`).join('');
+$('scn').innerHTML = `<span class="scl">Tìm theo kịch bản sử dụng:</span>` + SCN.map(s => `<button data-scn="${s.k}"><b>${s.t}</b><span class="scw">${s.who}</span><span class="sch">Cách tìm: ${s.how.map(h => `<i>${h}</i>`).join(' + ')}</span><small>Ví dụ: ${s.ex}</small></button>`).join('');
 
 /* Sự kiện */
 document.addEventListener('change', e => {
