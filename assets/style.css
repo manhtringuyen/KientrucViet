@@ -390,3 +390,4 @@ main .crumb a{color:var(--pri)}
 .dmt a{font-weight:600}.dms{color:#B7791F}.dmd{color:var(--mut)}
 .dmx td{background:color-mix(in srgb,#B7791F 7%,transparent)}
 .dmt td:nth-child(2){min-width:240px;width:26%}.dmt td:nth-child(3){min-width:150px}
+.dmo{display:block;font-size:12px;color:var(--mut);margin-top:2px}
