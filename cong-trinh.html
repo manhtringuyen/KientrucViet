@@ -34,7 +34,7 @@ if (!b) {
     history.replaceState(null, '', `?${TBO ? 'tb=1&' : ''}p=${encodeURIComponent(pp)}`);
     $('main').innerHTML = `<div class="ptab" role="tablist">${PER.map((q, k) => `<button role="tab" data-pt="${esc(q)}" aria-selected="${q === pp}" style="--c:${PCOL[k]}"><i></i>${esc(q)} <span>${L.filter(x => x.period === q).length}</span></button>`).join('')}</div>
     <section class="pint" style="--c:${PCOL[i]}"><div><span class="pdt">${esc(PI[pp][0])}</span><h2>${esc(pp)}</h2></div><p>${esc(PI[pp][1])}</p><small>Tóm lược từ Báo cáo tổng hợp 2022–2026 (bối cảnh, đặc trưng giai đoạn). <a href="thuoc-tinh.html">Xem ma trận thuộc tính theo giai đoạn</a></small></section>
-    <p style="margin:6px 0 14px">${TBO ? `Đang xem ${L.length} hồ sơ thuộc danh mục 57 công trình tiêu biểu. <a href="cong-trinh.html?p=${encodeURIComponent(pp)}">Xem tất cả ${B.length} công trình</a>` : `<a href="cong-trinh.html?tb=1&p=${encodeURIComponent(pp)}">★ Chỉ xem 57 công trình tiêu biểu</a>`}</p>
+    <p style="margin:6px 0 14px">${TBO ? `Đang xem ${L.length} hồ sơ thuộc danh mục 57 công trình tiêu biểu (Nhà thờ Phát Diệm có ở hai danh mục Truyền thống và Thuộc địa Pháp; Cà phê và Bar Gió và Nước được báo cáo gộp làm một). <a href="cong-trinh.html?p=${encodeURIComponent(pp)}">Xem tất cả ${B.length} công trình</a>` : `<a href="cong-trinh.html?tb=1&p=${encodeURIComponent(pp)}">★ Chỉ xem 57 công trình tiêu biểu</a>`}</p>
     <div class="pgrid">${Lp.map(big).join('') || '<div class="emp">Chưa có công trình.</div>'}</div>`;
   };
   document.addEventListener('click', e => { const t = e.target.closest('[data-pt]'); if (t) draw(t.dataset.pt); });

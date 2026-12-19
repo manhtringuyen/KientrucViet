@@ -351,3 +351,4 @@ main .crumb a{color:var(--pri)}
 .axm td.hm button small{white-space:nowrap;font-size:9.5px;letter-spacing:-.01em}
 .hmw{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}
 .pbd small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pst{background:#E0A82A;color:#2B1C00;border-color:#B5841A;box-shadow:0 1px 4px rgba(0,0,0,.35)}
