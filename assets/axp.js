@@ -12,10 +12,11 @@ const NEEDS = [
  ['nang','Chống nóng, che nắng',['hoagio','hien','mai','chuyentiep']],['gio','Thông gió tự nhiên',['gio','cua','hoagio','mo']],['mua','Che mưa, vùng đệm khí hậu',['chuyentiep','hien','mai']],['sang','Lấy sáng, kiểm soát chói',['cua','hoagio','dacrong']],
  ['riengtu','Phân cấp riêng tư',['dalop','chuyentiep','phantan']],['linhhoat','Linh hoạt công năng',['dana','dachieu','mo']],['dinhhuong','Định hướng tiếp cận',['truc','dalop','canxung']],['morong','Mở rộng theo giai đoạn',['phantan','dachieu','santt']],['congdong','Không gian cộng đồng',['santt','chuyentiep','mo','dana']],
  ['thiennhien','Gắn kết thiên nhiên',['thiennhien','mo','santt']],['diahinh','Thích ứng địa hình',['thiennhien','phantan','thaptang','dachieu']],['bansac','Bản sắc mặt đứng',['mai','hoavan','hien','hoagio']],['tyle','Tỷ lệ thân thiện',['thaptang','hien','mai','dacrong']],['trangnghiem','Biểu tượng, trang nghiêm',['canxung','truc','diemnhan','dalop']],['vatlieu','Vật liệu địa phương',['vatlieu']],['module','Mô-đun, lắp ghép',['dacrong','vatlieu']]];
-const HARD = e => e.ns || (e.tot || 0) < 11;
+const HARD = e => !!e.ns;
 const lvShow = e => HARD(e) ? 'Khó áp dụng' : e.lv;
-const HMS = [['#EAF4EF','#0B5E43'],['#C9E8D9','#0B5E43'],['#8ED2B4','#083F2E'],['#3FAE85','#fff'],['#0E7A57','#fff']];
-const hmCol = e => { const t = e.tot || 0; return HMS[t >= 15 ? 4 : t >= 13 ? 3 : t >= 11 ? 2 : t >= 9 ? 1 : 0]; };
+const TYC = {NO:'#15936B',TG:'#A9770F',GD:'#1D7A8A',HC:'#4A6A93',ND:'#5F7F2C'};
+const mix = (h, a) => { const n = parseInt(h.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, f = c => Math.round(255 - (255 - c) * a); return `rgb(${f(r)},${f(g)},${f(b)})`; };
+const hmCol = (e, k) => { const c = TYC[k] || '#15936B', l = lvShow(e); return l === 'Ưu tiên' ? [c, '#fff'] : l === 'Khó áp dụng' ? [mix(c, .09), 'var(--mut)'] : [mix(c, .34), '#15201B']; };
 const B3 = (AXD.B3 || []).map(b => ({ ...b, ns: true, name: (CK.find(c => c[0] === b.k) || [, b.k])[1] }));
 const cellE = j => typeof j === 'string' ? B3[+j.slice(1)] : AX[j];
 const fBars = e => e.f ? `<div class="fbar">${FN.map(([c, l], i) => `<span class="ft">${esc(l)}</span><code>${c}</code><span class="tr"><i style="width:${e.f[i] / 3 * 100}%;background:${e.f[i] >= 3 ? '#15936B' : e.f[i] >= 2 ? '#D49A1E' : '#C9621C'}"></i></span><span class="sc">${e.f[i]}/3</span>`).join('')}</div><div class="fsum"><span>Tổng điểm</span><b>${e.tot}/15 · ${esc(lvShow(e))}</b></div>` : '<p class="na">Chưa có điểm.</p>';
@@ -65,19 +66,19 @@ function axSel(ty, g, i, keepV) {
   axUI();
 }
 function axMatrix() {
-  $('axm').innerHTML = `<table><thead><tr><th>Đặc trưng</th>${TYK.map(k => `<th>${esc(TYN[k])}</th>`).join('')}</tr></thead><tbody>${CK.map(c => `<tr><td>${esc(c[1])}</td>${TYK.map(k => {
+  $('axm').innerHTML = `<table><thead><tr><th>Đặc trưng</th>${TYK.map(k => `<th style="box-shadow:inset 0 -4px 0 ${TYC[k]}">${esc(TYN[k])}</th>`).join('')}</tr></thead><tbody>${CK.map(c => `<tr><td>${esc(c[1])}</td>${TYK.map(k => {
     let e = AX.find(x => x.k === c[0] && x.ty === k), j = AX.indexOf(e);
     if (!e) { const bi = B3.findIndex(x => x.k === c[0] && x.ty === k); if (bi < 0) return '<td class="hm na">—</td>'; e = B3[bi]; j = 'b' + bi; }
-    const [bg, fg] = hmCol(e);
+    const [bg, fg] = hmCol(e, k);
     return `<td class="hm"><button data-hm="${j}" aria-pressed="${AS.hm === j}" style="background:${bg};color:${fg}" title="${esc(c[1])} · ${esc(TYN[k])}: ${e.tot}/15 · ${esc(lvShow(e))}"><b>${e.tot}</b><small>${esc(lvShow(e))}</small></button></td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
   hmDetail();
 }
 function hmDetail() {
   const e = AS.hm == null ? null : cellE(AS.hm);
-  if (!e) { $('hmd').innerHTML = `<h4>Điểm đánh giá theo 5 tiêu chí</h4><p style="margin:0;color:var(--mut);font-size:14px">Bấm vào một ô trong ma trận để xem điểm F1–F5 của đặc trưng đó trong loại hình tương ứng.</p><p style="margin:0;font-size:13px;color:var(--mut)">Thang 0–3 mỗi tiêu chí, tối đa 15 điểm. Báo cáo xếp 13–15: Ưu tiên chọn; 10–12: Vận dụng có điều kiện; dưới 10 hoặc F1/F5 &lt; 2: Loại (riêng Hành chính: Ưu tiên 14–15, Có điều kiện 13). Trên web, đặc trưng dưới 11 điểm hoặc không được báo cáo chọn cho loại hình xếp nhóm Khó áp dụng.</p>`; return; }
+  if (!e) { $('hmd').innerHTML = `<h4>Điểm đánh giá theo 5 tiêu chí</h4><p style="margin:0;color:var(--mut);font-size:14px">Bấm vào một ô trong ma trận để xem điểm F1–F5 của đặc trưng đó trong loại hình tương ứng.</p><p style="margin:0;font-size:13px;color:var(--mut)">Thang 0–3 mỗi tiêu chí, tối đa 15 điểm. Báo cáo xếp 13–15: Ưu tiên chọn; 10–12: Vận dụng có điều kiện; dưới 10 hoặc F1/F5 &lt; 2: Loại (riêng Hành chính: Ưu tiên 14–15, Có điều kiện 13). Ngưỡng điểm khác nhau giữa các loại hình, nên mỗi cột (loại hình) có một màu riêng và độ đậm theo mức báo cáo xếp: đậm là Ưu tiên, vừa là Có điều kiện, nhạt là Khó áp dụng (báo cáo không chọn cho loại hình đó). Không so sánh màu giữa các cột.</p>`; return; }
   const note = e.ns ? `<p style="margin:0;font-size:13px;color:var(--mut)">Báo cáo chấm điểm ở Bảng 3 (đánh giá khả năng vận dụng) nhưng không chọn đặc trưng này cho loại hình ${esc(TYN[e.ty])}, nên không có bảng giải pháp.</p>`
     : (e.b3 ? `<p style="margin:0;font-size:13px;color:var(--mut)">Điểm lấy theo Bảng 4 (đặc trưng được chọn). Bảng 3 của báo cáo ghi ${e.b3[0].map((v, i) => 'F' + (i + 1) + ' ' + v).join(', ')} · tổng ${e.b3[1]}/15.</p>` : '')
-      + (HARD(e) ? `<p style="margin:0;font-size:13px;color:var(--mut)">Tổng điểm dưới 11 nên xếp nhóm Khó áp dụng; báo cáo ghi mức “${esc(e.lv)}”.</p>` : '');
+     ;
   $('hmd').innerHTML = `<div class="meta"><span class="tag">${esc(TYN[e.ty])} · ${esc(e.ty)}-0${e.g} · ${esc(e.code)}</span><span class="lv" style="${lvSty(lvShow(e))}">${esc(lvShow(e))}</span></div><h4>${esc(e.name)}</h4>${fBars(e)}${note}
   ${e.ns ? '' : `<button class="chip" data-axj="${AS.hm}" style="align-self:flex-start;margin-top:4px">Xem giải pháp khai thác – phát huy – sáng tạo →</button>`}
   <small style="color:var(--mut)">Nguồn: Báo cáo tổng hợp 2026, Chương V, ${e.ns ? 'Bảng 3' : 'Bảng 3–4'} loại hình ${esc(TYN[e.ty])}.</small>`;
