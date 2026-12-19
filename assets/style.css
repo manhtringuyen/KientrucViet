@@ -422,3 +422,14 @@ footer .w.fdis{display:flex;flex-wrap:nowrap;align-items:flex-start;justify-cont
 .fdis svg{flex:none;color:#F3C969;margin-top:2px}
 .fdis p{margin:0;max-width:1000px;font-size:14.5px;line-height:1.65;color:#C9DDD4}
 .fdis strong{color:#fff;font-weight:700}
+.wlock,.wlock body{overflow:hidden}
+.wmodal{position:fixed;inset:0;z-index:9999;background:rgba(6,22,17,.72);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px}
+.wbox{background:var(--card,#fff);color:var(--ink);max-width:560px;width:100%;border-radius:18px;padding:28px 28px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:6px solid #E0A526;display:flex;flex-direction:column;gap:12px}
+.wic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#B7791F;background:color-mix(in srgb,#E0A526 18%,transparent)}
+.wbox h2{margin:0;font-size:22px}.wbox p{margin:0;font-size:15.5px;line-height:1.7}
+.wbt{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;flex-wrap:wrap}
+.wbt button{min-height:44px;padding:10px 20px;border-radius:999px;font:600 15px var(--h);cursor:pointer;border:1px solid var(--line)}
+.wbt .wno{background:transparent;color:var(--ink)}.wbt .wok{background:#15936B;border-color:#15936B;color:#fff}
+.wbt button:focus-visible{outline:3px solid #E0A526;outline-offset:2px}
+.wend{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;font-family:var(--b,sans-serif)}
+.wend h1{font-size:26px;margin:0}.wend p{margin:0;color:var(--mut);max-width:520px}

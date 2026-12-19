@@ -66,3 +66,28 @@ function layout(cur, head) {
   f.innerHTML = `<div class="w fdis" role="note"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3 2 20h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p><strong>Phiên bản website thử nghiệm không chính thức của Đề án VH.02.02/22-28 · Hội Kiến trúc sư Việt Nam.</strong> Bản demo tra cứu — dữ liệu chưa kiểm định để công bố. <strong>Tất cả các nội dung của trang web chưa được sự chấp thuận của Đề án VH.02.02/22-28 và Hội Kiến trúc sư Việt Nam.</strong></p></div>`;
   document.body.append(f);
 }
+
+/* Cảnh báo phiên bản thử nghiệm: hiện khi truy cập, ghi nhận "Đã hiểu" trong phiên trình duyệt */
+(() => {
+  const K = 'ktv-canh-bao-ok';
+  let ok = false; try { ok = sessionStorage.getItem(K) === '1'; } catch (e) {}
+  if (ok) return;
+  const show = () => {
+    const d = document.createElement('div');
+    d.className = 'wmodal'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'wm-t'); d.setAttribute('aria-describedby', 'wm-d');
+    d.innerHTML = `<div class="wbox"><div class="wic"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 3 2 20h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+    <h2 id="wm-t">Cảnh báo</h2>
+    <p id="wm-d"><strong>Phiên bản website thử nghiệm không chính thức của Đề án VH.02.02/22-28 · Hội Kiến trúc sư Việt Nam.</strong> Bản demo tra cứu — dữ liệu chưa kiểm định để công bố. <strong>Tất cả các nội dung của trang web chưa được sự chấp thuận của Đề án VH.02.02/22-28 và Hội Kiến trúc sư Việt Nam.</strong></p>
+    <div class="wbt"><button type="button" class="wno">Không hiểu</button><button type="button" class="wok">Đã hiểu</button></div></div>`;
+    document.body.appendChild(d); document.documentElement.classList.add('wlock');
+    const okB = d.querySelector('.wok'); okB.focus();
+    d.addEventListener('keydown', e => { if (e.key === 'Tab') { const b = [...d.querySelectorAll('button')]; const i = b.indexOf(document.activeElement); e.preventDefault(); b[(i + (e.shiftKey ? b.length - 1 : 1)) % b.length].focus(); } });
+    okB.onclick = () => { try { sessionStorage.setItem(K, '1'); } catch (e) {} d.remove(); document.documentElement.classList.remove('wlock'); };
+    d.querySelector('.wno').onclick = () => {
+      document.documentElement.classList.add('wlock');
+      document.body.innerHTML = `<div class="wend"><h1>Đã dừng truy cập</h1><p>Bạn đã chọn không tiếp tục. Nội dung của trang thử nghiệm sẽ không được hiển thị.</p><p>Có thể đóng thẻ trình duyệt này. Nếu muốn xem lại, hãy tải lại trang và chọn “Đã hiểu”.</p></div>`;
+      try { window.close(); } catch (e) {}
+    };
+  };
+  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+})();
