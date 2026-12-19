@@ -405,3 +405,15 @@ main .crumb a{color:var(--pri)}
 #giai-phap .axx{margin-top:0}
 .axm .hmw{margin-top:2px}
 #giai-phap .axp .hd h3{font-size:21px}
+
+.gitab button{gap:8px}.gitab .gico{color:var(--c)}
+.gih{display:flex;align-items:center;gap:14px}.gih .gico{width:56px;height:56px;padding:10px;border-radius:16px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);box-sizing:border-box}
+.gip h3{font-size:18px;margin:6px 0 0}
+.gilead{margin:0;font-size:16px;line-height:1.7;max-width:900px}
+.gilist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15.5px;line-height:1.6;max-width:900px}
+.gitl{list-style:none;margin:6px 0 0;padding:0 0 0 18px;border-left:2px solid color-mix(in srgb,var(--c) 40%,transparent);display:flex;flex-direction:column;gap:16px;max-width:900px}
+.gitl li{position:relative}.gitl li::before{content:"";position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.gitl b{font:800 17px var(--h);color:var(--c)}.gitl p{margin:2px 0 0;font-size:15.5px;line-height:1.65}
+.mbt td.av{width:52px}.mbt td.av span{display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;font:700 13px var(--h);color:#fff;background:#C9621C}
+.mbt tr.grp td{background:var(--soft);font:700 13px var(--h);letter-spacing:.02em;position:static}.mbt tr.grp span{font-weight:500;color:var(--mut);margin-left:6px}
+.mbt td{vertical-align:middle}
