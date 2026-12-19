@@ -13,14 +13,10 @@ const ramp = (r, hue) => { // r 0..1
   const P = hue === 'a' ? A : L; return P[Math.min(4, Math.floor(r * 5 - 1e-9))];
 };
 const has = (b, a) => b.attrs.includes(a);
-const S = { src: M25 ? 'bc' : 'db', ty: M25 ? (M25.the_loai[0] || {}).ten : 'Tất cả', c1: null, p2: 'Tất cả', c2: null };
+const S = { src: 'db', ty: 'Tất cả', c1: null, p2: 'Tất cả', c2: null };
 
 /* ---------- 1 · thuộc tính × giai đoạn ---------- */
 function m1() {
-  $('mt1l').innerHTML = S.src === 'bc'
-    ? `Các yếu tố truyền thống được tiếp nối, biến đổi ra sao từ thời Pháp thuộc đến nay: số công trình có thuộc tính ở từng giai đoạn, theo mục V.3 và các bảng ma trận ở phần cuối Báo cáo tổng hợp 2025 (trích qua công cụ truy vấn tài liệu). Màu theo tỷ lệ so với số công trình khảo sát của giai đoạn (CT); riêng Công cộng báo cáo không ghi số công trình từng giai đoạn nên màu tính theo ô cao nhất của cột. Bấm vào ô để xem công trình minh họa trong cơ sở dữ liệu.`
-    : `Các yếu tố truyền thống được tiếp nối, biến đổi ra sao từ thời Pháp thuộc đến nay: số công trình có thuộc tính ở từng giai đoạn, tính trên cơ sở dữ liệu web. Màu theo tỷ lệ so với số công trình của giai đoạn. Bấm vào ô để xem danh sách công trình.`;
-  $('mt1s').innerHTML = M25 ? `<span>Nguồn số liệu</span><button class="chip" data-s1="bc" aria-pressed="${S.src === 'bc'}">Báo cáo tổng hợp 2025</button><button class="chip" data-s1="db" aria-pressed="${S.src === 'db'}">Tính từ CSDL web</button>` : '';
   const tys = S.src === 'bc' ? M25.the_loai.map(t => t.ten) : ['Tất cả', ...TYP];
   if (!tys.includes(S.ty)) S.ty = tys[0];
   $('mt1t').innerHTML = '<span>Thể loại</span>' + tys.map(t => `<button class="chip" data-t1="${esc(t)}" aria-pressed="${S.ty === t}">${esc(t)}</button>`).join('');
@@ -35,7 +31,6 @@ function m1() {
     const BB = S.ty === 'Tất cả' ? B : B.filter(b => b.type === S.ty);
     nP = PER1.map(p => BB.filter(b => b.period === p).length);
     rows = Object.entries(GRP).map(([g, A]) => [g, A.map(a => ({ a, v: PER1.map(p => BB.filter(b => b.period === p && has(b, a)).length), t: BB.filter(b => b.period !== PER[0] && has(b, a)).length }))]);
-    $('mt1n').innerHTML = '';
   }
   $('mt1m').innerHTML = `<table><thead><tr><th>Thuộc tính</th>${PSH.map((p, i) => `<th style="text-align:center">${esc(p)}${nP[i] != null ? `<br><small style="font-weight:500;color:var(--mut)">${nP[i]} CT</small>` : ''}</th>`).join('')}<th style="text-align:center">Tổng</th></tr></thead><tbody>${rows.map(([g, R]) => `<tr><td class="g" colspan="6">${esc(g)}</td></tr>` + R.map((r, ri) => `<tr><td>${esc(r.a)}${r.pd ? `<span class="pd" style="${r.pd === 'PQ' ? 'background:#E3F4EC;color:#0B5E43' : 'background:#F4E6FA;color:#6A2D86'}">${esc(r.pd)}</span>` : ''}</td>${r.v.map((n, i) => { const den = nP[i] || Math.max(...R.map(x => x.v[i] || 0), 1); const [bg, fg] = ramp(n ? Math.min(1, n / den) : 0); const key = `${r.a}|${i}`; return `<td class="c"><button data-c1="${esc(key)}" aria-pressed="${S.c1 === key}" style="background:${bg};color:${fg}">${n ?? '–'}</button></td>`; }).join('')}<td style="text-align:center;font-weight:700">${r.t ?? '–'}</td></tr>`).join('')).join('')}</tbody></table>`;
   d1();
@@ -68,18 +63,16 @@ function d2() {
 
 /* ---------- 3 · chuỗi kế thừa ---------- */
 function m3() {
-  $('mt3m').innerHTML = `<table class="tt3" style="border-collapse:collapse;width:100%;background:var(--card)"><thead><tr><th style="min-width:170px">Khái niệm cơ bản</th>${PER.map((p, i) => `<th><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${PCOL[i]};margin-right:6px"></i>${esc(p)}</th>`).join('')}</tr></thead><tbody>${CH.map(r => `<tr><td><b>${esc(r.k)}</b></td>${r.p.map(c => `<td>${esc(c.t)}${c.ct ? `<small>${esc(c.ct)}</small>` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  $('mt3m').querySelectorAll('th,td').forEach(x => { x.style.border = '1px solid var(--line)'; x.style.padding = '8px 10px'; x.style.textAlign = 'left'; });
-  $('mt3m').querySelectorAll('th').forEach(x => { x.style.background = 'var(--soft)'; x.style.font = '600 12.5px var(--h)'; });
+  $('mt3m').innerHTML = `<table class="tt3"><thead><tr><th class="k">Khái niệm cơ bản</th>${PER.map((p, i) => `<th><i style="background:${PCOL[i]}"></i>${esc(p)}</th>`).join('')}</tr></thead><tbody>${CH.map(r => `<tr><th class="k" scope="row">${esc(r.k)}</th>${r.p.map((c, i) => { const k = c.pick; const b = k && B.find(x => x.id === k.id); return `<td>${k ? `<a class="tim" href="cong-trinh.html?id=${k.id}" title="${esc(k.name)}"><img src="img/${k.img}.jpg" alt="${esc(k.name)}" loading="lazy"><span>${esc(k.name)}</span></a>` : ''}<p>${esc(c.t)}</p>${c.ct ? `<small>${esc(c.ct)}</small>` : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
 }
-
 document.addEventListener('click', e => {
   const el = e.target.closest('button'); if (!el) return; const d = el.dataset;
+  if (d.tab) { document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === el)); $('tab-gd').hidden = d.tab !== 'gd'; $('tab-tl').hidden = d.tab !== 'tl'; return; }
   if (d.s1) { S.src = d.s1; S.c1 = null; m1(); }
   else if (d.t1) { S.ty = d.t1; S.c1 = null; m1(); }
   else if (d.c1) { S.c1 = d.c1; m1(); }
   else if (d.p2) { S.p2 = d.p2; S.c2 = null; m2(); }
   else if (d.c2) { S.c2 = d.c2; m2(); }
 });
-m1(); m2(); m3();
+m3(); m1(); m2();
 }

@@ -352,3 +352,18 @@ main .crumb a{color:var(--pri)}
 .hmw{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr)}
 .pbd small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pst{background:#E0A82A;color:#2B1C00;border-color:#B5841A;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+
+/* Chuỗi kế thừa có ảnh */
+.tt3w{border:1px solid var(--line);border-radius:14px}
+.tt3{border-collapse:collapse;width:100%;background:var(--card);min-width:1100px}
+.tt3 th,.tt3 td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.tt3 thead th{background:var(--soft);font:600 13px var(--h);position:sticky;top:0}
+.tt3 thead th i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.tt3 th.k{width:150px;font:700 14px/1.35 var(--h);background:var(--soft)}
+.tt3 td{width:18%;font-size:13.5px}.tt3 td p{margin:6px 0 0;line-height:1.5}
+.tt3 td small{display:block;color:var(--mut);font-style:italic;margin-top:4px;font-size:12.5px}
+.tim{display:block;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--soft)}
+.tim img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}.tim:hover img{transform:scale(1.04)}
+.tim span{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 6px;font-size:11.5px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));line-height:1.3}
+#tiep-bien .ptab{margin-bottom:6px}
+.tt3 thead th{position:static}
