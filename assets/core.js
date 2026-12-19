@@ -28,7 +28,6 @@ function mapQuery(b) {
   const dc = b.dc && !/^(TP\.HCM|Hà Nội|Đồng Nai|TP\. Huế)$/.test(b.dc) ? b.dc : (b.prov || '');
   return `${nm}, ${dc}`.replace(/\s+/g, ' ');
 }
-const osmUrl = b => 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(mapQuery(b));
 const gmUrl = b => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(mapQuery(b));
 
 /* Album dùng chung (cấu hình trong assets/album.js) */

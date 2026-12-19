@@ -8,7 +8,7 @@ Bản demo cổng dữ liệu của Đề án VH.02.02/22-28 (Hội Kiến trúc
 |---|---|
 | `index.html` | Trang chủ: mục đích của website, lối vào các nhiệm vụ |
 | `tra-cuu.html` | Tra cứu 72 công trình (gồm 55 hồ sơ của danh mục 57 công trình tiêu biểu: Nhà thờ Phát Diệm có ở hai danh mục; Cà phê và Bar Gió và Nước gộp làm một theo Báo cáo 2023; Trường học Hoa Rừng chính là Trường tiểu học Lũng Luông) theo thể loại, giai đoạn, vùng miền, thuộc tính; lưới, ma trận, dòng thời gian, vùng miền; so sánh |
-| `cong-trinh.html` | Danh mục hồ sơ; `cong-trinh.html?id=N` là hồ sơ một công trình: giới thiệu, thông tin, người thiết kế, ảnh, ghi chép khảo sát, bình luận chuyên sâu, liên kết OpenStreetMap / Google Maps |
+| `cong-trinh.html` | Danh mục hồ sơ; `cong-trinh.html?id=N` là hồ sơ một công trình: giới thiệu, thông tin, người thiết kế, ảnh, ghi chép khảo sát, bình luận chuyên sâu, liên kết Google Maps |
 | `thuoc-tinh.html` | Các thuộc tính truyền thống: ma trận thuộc tính × giai đoạn × thể loại, chuỗi kế thừa |
 | `nhu-cau.html` | (chuyển hướng sang `ba-truc.html`) |
 | `ba-truc.html` | Các giải pháp ứng dụng: heatmap điểm F1–F5, tra theo vấn đề, khai thác → phát huy → sáng tạo (Báo cáo tổng hợp 2026) |
