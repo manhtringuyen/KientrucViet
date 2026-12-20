@@ -65,7 +65,8 @@ function axPanel() {
   </div>
   ${e.pv || e.dk ? `<div class="axc"><div><b>Phạm vi áp dụng</b>${esc(e.pv || '—')}</div><div><b>Điều kiện áp dụng</b>${esc(e.dk || '—')}</div></div>` : ''}
   ${GN[e.ty + '|' + e.g] ? `<div class="axc axn"><div><b>${e.pv || e.dk ? 'Nguyên tắc áp dụng chung của nhóm' : 'Phạm vi và điều kiện áp dụng (chung cho cả nhóm)'}</b>${esc(GN[e.ty + '|' + e.g])}</div></div>` : ''}
-  <div class="axs">Nguồn: Báo cáo tổng hợp Đề án số 2 – 2026, Chương V · ${esc(TYN[e.ty])} · ${esc(grn(e.ty, e.g))}${e.pg ? ` · tr. ${e.pg}` : ''}. Ảnh dẫn chứng hiện tại và tương lai lấy theo chú thích nguồn trong báo cáo.</div>`;
+  <div class="axs">Nguồn: Báo cáo tổng hợp Đề án số 2 – 2026, Chương V · ${esc(TYN[e.ty])} · ${esc(grn(e.ty, e.g))}${e.pg ? ` · tr. ${e.pg}` : ''}. Ảnh dẫn chứng hiện tại và tương lai lấy theo chú thích nguồn trong báo cáo.</div>
+  <a class="aitk" href="goi-y-ai.html?ty=${e.ty}&k=${e.k}" style="display:inline-flex;font-weight:700;color:var(--pri);text-decoration:none;font-size:14px">Tạo prompt AI từ đặc trưng này →</a>`;
 }
 function axUI() {
   $('axt').innerHTML = '<span>Loại hình</span>' + TYK.map(k => `<button class="chip" data-axt="${k}" aria-pressed="${AS.ty === k}">${esc(TYN[k])}</button>`).join('');

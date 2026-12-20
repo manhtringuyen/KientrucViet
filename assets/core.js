@@ -52,7 +52,7 @@ function makeAlbum(el, opt = {}) {
   show(k); play();
 }
 
-const PAGES = [['index.html','Trang chủ'],['tra-cuu.html','Tra cứu'],['cong-trinh.html','Hồ sơ công trình'],['thuoc-tinh.html','Các thuộc tính truyền thống'],['ba-truc.html','Các giải pháp ứng dụng'],['gioi-thieu.html','Giới thiệu về Đề án']];
+const PAGES = [['index.html','Trang chủ'],['tra-cuu.html','Tra cứu'],['cong-trinh.html','Hồ sơ công trình'],['thuoc-tinh.html','Các thuộc tính truyền thống'],['ba-truc.html','Các giải pháp ứng dụng'],['goi-y-ai.html','Gợi ý với AI'],['gioi-thieu.html','Giới thiệu về Đề án']];
 function layout(cur, head) {
   const logo = `<svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><path d="M2 11 L13 3 L24 11" fill="none" stroke="#4FD1A0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15 H22" stroke="#E0A82A" stroke-width="2.4" stroke-linecap="round"/></svg>`;
   const nav = PAGES.slice(1).map(([h, l]) => `<a href="${h}"${h === cur ? ' aria-current="page"' : ''}>${l}</a>`).join('');

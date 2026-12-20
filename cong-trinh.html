@@ -11,7 +11,7 @@
 </head>
 <body>
 <main class="w" id="main"></main>
-<script src="assets/album.js?v=20261219p"></script><script src="assets/data.js?v=20261219p"></script><script src="assets/core.js?v=20261219p"></script><script src="assets/inv.js?v=20261219p"></script>
+<script src="assets/album.js?v=20261219p"></script><script src="assets/data.js?v=20261219p"></script><script src="assets/core.js?v=20261220a"></script><script src="assets/inv.js?v=20261219p"></script>
 <script>
 {
 const id = +QS.get('id');
@@ -114,7 +114,7 @@ if (!b) {
   ${b.bl ? `<section class="sec bl"><h2>Bình luận chuyên sâu</h2><p style="margin:0 0 12px;color:var(--mut);font-size:14px;max-width:860px">Trích từ mục IV.4 “Kết quả khảo sát kiểm chứng”, Báo cáo tổng hợp Đề án số 2 – 2023 (p2). Bấm từng mục để mở.</p>${b.bl.map(([h, t], k) => `<details${k === 0 ? ' open' : ''}><summary>${esc(h)}</summary><p>${esc(t)}</p></details>`).join('')}</section>` : ''}
   ${b.pt ? `<section class="sec bl"><h2>Hồ sơ phân tích</h2><p style="margin:0 0 12px;color:var(--mut);font-size:14px;max-width:860px">Tổng hợp từ 6 báo cáo của đề án (2022–2026) qua công cụ truy vấn tài liệu; nguồn chính: ${esc(b.ng || 'các báo cáo tổng hợp')}. Nội dung cần chuyên gia đối chiếu với bản gốc trước khi công bố. Bấm từng mục để mở.</p>${b.pt.map(([h, t], k) => `<details${k === 0 ? ' open' : ''}><summary>${esc(h)}</summary><p>${esc(t)}</p></details>`).join('')}</section>` : ''}
   <section class="sec"><h2>Thuộc tính kiến trúc · ${b.attrs.length}</h2>${b.attrnote ? `<p style="margin:0 0 10px;color:var(--mut);font-size:14px">${esc(b.attrnote)}</p>` : ''}<div class="gr" style="padding:0">${attrs || '<p style="color:var(--mut)">Báo cáo chưa có bảng nhận diện thuộc tính cho công trình này.</p>'}</div></section>
-  ${ck.length ? `<section class="sec"><h2>Đặc trưng liên quan trong định hướng 2026</h2><p style="margin:0 0 10px;color:var(--mut);font-size:14px">Đặc trưng kiến trúc Việt Nam mà công trình này là dẫn chứng; bấm để xem ba trục khai thác – phát huy – sáng tạo.</p><div class="axk">${ck.map(c => `<a href="ba-truc.html?k=${c[0]}">${esc(c[1])}</a>`).join('')}</div></section>` : ''}
+  ${ck.length ? `<section class="sec"><h2>Đặc trưng liên quan trong định hướng 2026</h2><p style="margin:0 0 10px;color:var(--mut);font-size:14px">Đặc trưng kiến trúc Việt Nam mà công trình này là dẫn chứng; bấm để xem ba trục khai thác – phát huy – sáng tạo.</p><div class="axk">${ck.map(c => `<a href="ba-truc.html?k=${c[0]}">${esc(c[1])}</a>`).join('')}</div><p style="margin:10px 0 0"><a href="goi-y-ai.html?ty=${({'Nhà ở':'NO','Tôn giáo – tín ngưỡng':'TG','Hành chính':'HC','Nghỉ dưỡng':'ND'})[b.type] || 'GD'}&ck=${ck.slice(0, 5).map(c => c[0]).join(',')}" style="font-weight:700;color:var(--pri);text-decoration:none;font-size:14px">Tạo prompt AI từ các đặc trưng này →</a></p></section>` : ''}
   <section class="sec"><h2>Công trình có bộ thuộc tính gần nhất</h2><div class="ref">${sim.map(([x, s]) => refA(x, x.period + ' · giống ' + Math.round(s * 100) + '%')).join('')}</div></section>
   <nav class="navb" aria-label="Công trình kế tiếp"><a href="${bUrl(pv)}"><small>← Công trình trước</small>${esc(pv.name)}</a><a href="${bUrl(nx)}" style="text-align:right"><small>Công trình sau →</small>${esc(nx.name)}</a></nav>`;
   document.addEventListener('click', e => { const el = e.target.closest('[data-gi]'); if (!el) return; const g = $('gal'); g.scrollTo({ left: +el.dataset.gi * g.clientWidth, behavior: 'smooth' }); document.querySelectorAll('[data-gi]').forEach(x => x.setAttribute('aria-pressed', x === el)); });
