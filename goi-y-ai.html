@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gợi ý thiết kế với AI – Kiến trúc Việt</title>
+<meta name="claude:search" content="Ngữ pháp prompt truyền thống: soạn prompt có căn cứ từ dữ liệu đề án để dùng với các công cụ AI; kiểm tra kết quả và phiếu đánh giá theo mã prompt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261220a">
+<link rel="stylesheet" href="assets/ai.css?v=20261220a">
+</head>
+<body>
+<section class="nc" style="border-top:0"><div class="w">
+<p class="lead" style="max-width:920px">Website <b>không dùng AI để sinh nội dung</b>. Trang này soạn ra một <b>prompt có cấu trúc</b> từ dữ liệu của Đề án (đặc trưng, điểm F1–F5, giải pháp ba bước, chuỗi kế thừa qua 5 giai đoạn) để kiến trúc sư mang sang bất kỳ công cụ nào: mô hình ngôn ngữ, công cụ tạo ảnh, hay phần mềm BIM và thiết kế tham số (qua gói tham số và tệp yêu cầu IDS theo chuẩn buildingSMART). Mỗi prompt có <b>mã</b>, mọi dữ liệu nhúng trong prompt có <b>mã truy nguyên</b>; kết quả AI trả về được đối chiếu lại với dữ liệu ở tab Kiểm tra kết quả.</p>
+<div class="aiw" role="note"><b>Ranh giới trách nhiệm.</b> Website chịu trách nhiệm về dữ liệu và khung prompt, không chịu trách nhiệm về nội dung do AI tạo ra. Kết quả AI chỉ được ghi nhận sau bình duyệt chuyên gia. Một số công cụ AI miễn phí có thể dùng nội dung bạn nhập để cải thiện sản phẩm; cân nhắc trước khi đưa thông tin dự án chưa công bố.</div>
+<div class="ptab" role="tablist" style="margin-top:6px">
+<button role="tab" data-at="soan" aria-selected="true" style="--c:#15936B"><i></i>Bộ soạn prompt</button>
+<button role="tab" data-at="kiem-tra" aria-selected="false" style="--c:#2D6FC0"><i></i>Kiểm tra kết quả</button>
+<button role="tab" data-at="phieu" aria-selected="false" style="--c:#C9621C"><i></i>Phiếu đánh giá</button>
+<button role="tab" data-at="ngu-phap" aria-selected="false" style="--c:#7A6A9A"><i></i>Ngữ pháp prompt</button>
+</div>
+
+<div id="soan" class="ttab">
+<div class="aiex"><span>Ví dụ nạp sẵn:</span><span id="aiex"></span></div>
+<div class="aig">
+<form class="aif" id="aif" onsubmit="return false">
+<fieldset><legend>1 · Loại hình đương đại</legend><div class="chips" id="f-ty"></div></fieldset>
+<fieldset><legend>2 · Bối cảnh dự án</legend>
+<div class="chips" id="f-vung"></div>
+<label>Địa điểm<input id="f-dd" placeholder="VD: ven đô Hà Nội, khu vực Ba Vì – Sơn Tây"></label>
+<label>Địa hình, khí hậu, môi trường<textarea id="f-bc" rows="2" placeholder="VD: đồi dốc thoải giáp hồ; mùa hè nóng ẩm, mùa đông lạnh"></textarea></label>
+<label>Quy mô, người sử dụng<input id="f-qm" placeholder="VD: khoảng 20 phòng nghỉ thấp tầng, nhà đón tiếp, nhà ăn"></label>
+<label>Ràng buộc (vật liệu, ngân sách, thi công)<input id="f-rb" placeholder="VD: ưu tiên vật liệu và thợ địa phương; ngân sách trung bình"></label>
+</fieldset>
+<fieldset><legend>3 · Toán tử</legend><div class="chips" id="f-op"></div><p class="hint" id="op-hint"></p></fieldset>
+<fieldset><legend>4 · Đặc trưng (chọn 1–5) <span class="cnt" id="k-cnt"></span></legend><p class="hint">Chấm màu theo mức Báo cáo 2026 xếp cho loại hình đã chọn; số là tổng điểm F1–F5 (tối đa 15).</p><div class="kl" id="f-k"></div></fieldset>
+<fieldset><legend>5 · Loại đầu ra</legend><div class="chips" id="f-out"></div>
+<label id="pb-wrap" hidden>Mô tả phương án của bạn (để AI phản biện)<textarea id="f-pb" rows="4" placeholder="Mô tả ngắn tổ chức mặt bằng, hình khối, vật liệu… của phương án"></textarea></label></fieldset>
+</form>
+<div class="aio">
+<div class="aih"><div><span class="tag" id="p-code"></span> <span class="hint" id="p-len"></span></div>
+<div class="aib"><button class="btn" id="b-copy" type="button">Sao chép prompt</button><button class="btn2" id="b-src" type="button">Tải gói nguồn (.md)</button><button class="btn2" id="b-link" type="button">Sao chép đường link</button><a class="btn2" id="b-chk" href="#kiem-tra">Kiểm tra kết quả →</a><a class="btn2" id="b-phieu" href="#phieu">Phiếu đánh giá →</a></div></div>
+<p class="hint" id="p-msg" role="status" aria-live="polite"></p>
+<pre class="aip" id="p-out" tabindex="0" aria-label="Prompt đã soạn"></pre>
+<p class="hint">Dán toàn bộ prompt vào Gemini, ChatGPT, Claude… Với NotebookLM: tải gói nguồn (.md), nạp làm nguồn, rồi dán prompt vào ô chat.</p>
+<div class="aibim"><h3>Kênh BIM &amp; thiết kế tham số</h3>
+<p class="hint">Cùng một ngữ pháp, xuất ra dạng máy đọc được cho công cụ chuyên ngành (Autodesk, Trimble, Bentley, Graphisoft, Snaptrude, TestFit…): <b>gói tham số (.json)</b> nạp qua script/API của nền tảng; <b>tệp yêu cầu IDS</b> theo chuẩn buildingSMART để kiểm tra mô hình IFC có gắn đúng mã đặc trưng (bộ thuộc tính <code>KTV_DacTrung</code>). Website không sinh giá trị tham số: các ô để trống cho kiến trúc sư hoặc AI điền, có căn cứ. Quy ước gắn mã: mỗi phần tử mang một mã đặc trưng; đặc trưng thể hiện ở nhiều nơi thì gắn cho từng phần tử hoặc cho vùng không gian (IfcSpatialZone).</p>
+<div class="aib"><button class="btn2" id="b-json" type="button">Tải gói tham số (.json)</button><button class="btn2" id="b-ids" type="button">Tải tệp yêu cầu IDS (.ids)</button></div></div>
+</div>
+</div>
+</div>
+
+<div id="kiem-tra" class="ttab" hidden>
+<h2>Kiểm tra kết quả</h2>
+<p class="ttl">Dán câu trả lời của AI (kèm <b>phiếu khai báo #KHAI_BAO</b> ở cuối). Website đối chiếu các mã với dữ liệu ngay trong trình duyệt, không gửi nội dung đi đâu. Kết quả chỉ xác nhận mức <b>phù hợp với dữ liệu Đề án</b>, không xác nhận phương án đúng hay tốt.</p>
+<label class="aiL">Mã prompt<input id="c-code" placeholder="VD: P-ND-CV-TT1.TT4.CN2.HT3.VL1-K7Q2"></label>
+<label class="aiL">Câu trả lời của AI<textarea id="c-ans" rows="12" placeholder="Dán toàn bộ câu trả lời vào đây…"></textarea></label>
+<div class="aib"><button class="btn" id="c-run" type="button">Kiểm tra</button><button class="btn2" id="c-demo" type="button">Dùng câu trả lời mẫu</button></div>
+<div id="c-out" aria-live="polite"></div>
+<h3 style="margin-top:18px">Kiểm tra mô hình BIM (IFC)</h3>
+<p class="ttl">Chọn tệp .ifc xuất từ phần mềm BIM. Website tìm các phần tử có bộ thuộc tính <code>KTV_DacTrung</code> và đối chiếu với các đặc trưng của mã prompt ở trên. Tệp được đọc trong trình duyệt, không tải lên đâu.</p>
+<label class="aiL">Tệp mô hình IFC<input type="file" id="c-ifc" accept=".ifc"></label>
+<div id="c-ifc-out" aria-live="polite"></div>
+</div>
+
+<div id="phieu" class="ttab" hidden>
+<h2>Phiếu đánh giá theo mã prompt</h2>
+<p class="ttl">Dùng cho hình ảnh, bản vẽ hoặc phương án kiến trúc sư phát triển từ gợi ý của AI. Phiếu sinh từ chính các đặc trưng và toán tử của prompt, nên kiến trúc sư tự đánh giá và hội đồng chuyên gia chấm theo cùng một thước đo.</p>
+<label class="aiL">Mã prompt<input id="e-code" placeholder="VD: P-ND-CV-TT1.TT4.CN2.HT3.VL1-K7Q2"></label>
+<div class="aib"><button class="btn" id="e-run" type="button">Tạo phiếu</button><button class="btn2" id="e-print" type="button">In phiếu</button><button class="btn2" id="e-copy" type="button">Sao chép kết quả</button></div>
+<div id="e-out"></div>
+</div>
+
+<div id="ngu-phap" class="ttab" hidden>
+<h2>Ngữ pháp prompt truyền thống</h2>
+<p class="ttl">Đề án quan niệm kiến trúc Việt Nam phát triển theo cơ chế tiếp biến, không đứt đoạn: một nguyên lý tương đối ổn định được thể hiện bằng những biểu hiện khác nhau qua 5 giai đoạn. Ngữ pháp prompt chính thức hóa quan hệ đó để dùng cho sáng tác: <b>nguyên lý là quy tắc, biểu hiện ở mỗi giai đoạn là những “câu” được tạo ra từ quy tắc</b>.</p>
+<div class="tw"><table class="aitb"><thead><tr><th>Tầng</th><th>Nội dung</th><th>Dữ liệu sử dụng</th></tr></thead><tbody>
+<tr><td><b>Từ vựng</b></td><td>35 thuộc tính kiến trúc theo 4 nhóm yếu tố; 21 đặc trưng chuẩn; mỗi mục có mã</td><td>Các thuộc tính truyền thống; Các giải pháp ứng dụng</td></tr>
+<tr><td><b>Toán tử</b></td><td>Giữ · Chuyển vị · Tổ hợp · Đột biến</td><td>Giải pháp ba bước khai thác → phát huy → sáng tạo</td></tr>
+<tr><td><b>Cú pháp</b></td><td>Đặc trưng nào hợp loại hình nào, ở mức Ưu tiên, Có điều kiện hay Khó áp dụng; điều kiện áp dụng</td><td>Điểm F1–F5 của 21 đặc trưng × 5 loại hình (Báo cáo 2026)</td></tr>
+<tr><td><b>Ngữ dụng</b></td><td>Bối cảnh của dự án: loại hình, vùng, địa hình – khí hậu, quy mô, ràng buộc</td><td>Do kiến trúc sư nhập</td></tr>
+</tbody></table></div>
+<div class="tw"><table class="aitb"><thead><tr><th>Toán tử</th><th>Nội hàm</th><th>Thao tác yêu cầu AI thực hiện</th></tr></thead><tbody id="op-table"></tbody></table></div>
+<h3>Khung prompt sáu khối</h3>
+<ol class="gitl"><li><b>Vai trò</b> — kiến trúc sư tư vấn làm việc với dữ liệu Đề án.</li><li><b>Quan điểm</b> — tiếp biến không đứt đoạn; phát huy là chắt lọc nguyên lý; làm mới là kiến tạo giá trị mới; phê phán sao chép hình thức.</li><li><b>Dữ liệu nhúng</b> — bối cảnh dự án và các đặc trưng đã chọn, kèm mã, điểm, nguyên lý, giải pháp, chuỗi kế thừa, công trình dẫn chứng.</li><li><b>Nhiệm vụ</b> — theo toán tử và loại đầu ra.</li><li><b>Ràng buộc</b> — chỉ dựa trên dữ liệu; trích mã; gắn nhãn [Suy diễn]; không bịa; không sao chép hình thức; không tạo thuộc tính mới; không nêu nhà cung cấp.</li><li><b>Định dạng đầu ra</b> — bảng giải pháp, phương án, tự đánh giá theo 6 nhóm giá trị, phiếu khai báo.</li></ol>
+<h3>Ba kênh đầu ra</h3>
+<div class="tw"><table class="aitb"><thead><tr><th>Kênh</th><th>Dạng</th><th>Công cụ nhận</th><th>Kiểm tra lại</th></tr></thead><tbody>
+<tr><td><b>Ngôn ngữ</b></td><td>Prompt: phân tích nguyên lý, phương án không gian, phản biện phương án</td><td>Mô hình ngôn ngữ (Gemini, ChatGPT, Claude, NotebookLM…)</td><td>Phiếu khai báo → tab Kiểm tra kết quả</td></tr>
+<tr><td><b>Hình ảnh</b></td><td>Prompt hình ảnh (moodboard)</td><td>Mô hình tạo ảnh; công cụ render AI trong phần mềm thiết kế</td><td>Con người, bằng phiếu đánh giá theo mã prompt</td></tr>
+<tr><td><b>BIM &amp; tham số</b></td><td>Gói tham số (.json); tệp yêu cầu IDS; prompt “Tham số cho công cụ BIM” trả về JSON</td><td>Phần mềm BIM và thiết kế tham số qua script/API (Dynamo, Grasshopper, Python…) và định dạng mở IFC</td><td>Tệp IDS trong phần mềm kiểm tra mô hình; kiểm tra IFC sơ bộ ngay trên trang</td></tr>
+</tbody></table></div>
+<h3>Cấu trúc mã prompt</h3>
+<p class="ttl"><code>P-ND-CV-TT1.TT4.CN2.HT3.VL1-K7Q2</code>: loại hình (ND = Nghỉ dưỡng) · toán tử (CV = Chuyển vị) · mã các đặc trưng đã nhúng · 4 ký tự kiểm tra sinh từ bối cảnh dự án và phiên bản dữ liệu. Nhờ mã tự mô tả, website tĩnh dựng lại được tập dữ liệu đã nhúng để kiểm tra kết quả mà không cần lưu gì trên máy chủ.</p>
+</div>
+</div></section>
+
+<script src="assets/album.js?v=20261219p"></script><script src="assets/data.js?v=20261219p"></script><script src="assets/tt-data.js?v=20261219p"></script><script src="assets/core.js?v=20261220a"></script>
+<script>layout('goi-y-ai.html', {title:'Gợi ý thiết kế với AI', sub:'Ngữ pháp prompt truyền thống: soạn prompt và gói dữ liệu có căn cứ từ dữ liệu Đề án để dùng với công cụ AI hoặc phần mềm BIM, rồi kiểm tra và đánh giá kết quả theo chính mã của prompt.'});</script>
+<script src="assets/ai.js?v=20261220a"></script>
+</body>
+</html>

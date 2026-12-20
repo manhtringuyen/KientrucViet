@@ -1,0 +1,50 @@
+/* Trang Gợi ý thiết kế với AI */
+.aiw{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:0;background:var(--bg);padding:12px 16px;font-size:14px;color:var(--mut);margin:0}
+.aiw b{color:var(--ink)}
+.aiex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.aiex>span:last-child{display:flex;flex-wrap:wrap;gap:8px}
+.aig{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:960px){.aig{grid-template-columns:1fr}}
+.aif{display:flex;flex-direction:column;gap:14px}
+.aif fieldset,.aifs{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 14px 14px;margin:0;display:flex;flex-direction:column;gap:8px}
+.aif legend,.aifs legend{font:700 14px var(--h);padding:0 6px}
+.aif .chips{display:flex;flex-wrap:wrap;gap:6px}
+.aif .chip{min-height:34px;padding:5px 11px;font-size:13.5px}
+.aif label,.aiL{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.aif input,.aif textarea,.aiL input,.aiL textarea,.aiL2 input,.aiL2 select,.aifs input:not([type=radio]){font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.aif textarea,.aiL textarea{resize:vertical}
+.hint{margin:0;font-size:13px;color:var(--mut)}
+.cnt{font-weight:500;color:var(--mut);font-size:12.5px}
+.kl{display:flex;flex-direction:column;gap:10px}
+.kg{display:flex;flex-direction:column;gap:4px}
+.kg>b{font-size:12.5px;color:var(--mut);font-weight:600}
+.kl button{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 10px;font-size:13.5px;min-height:38px;cursor:pointer}
+.kl button span:nth-child(2){flex:1}
+.kl button code{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.kl button[aria-pressed=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);background:color-mix(in srgb,var(--pri) 8%,var(--card))}
+.kl .dot{flex:none}
+.aio{position:sticky;top:12px;display:flex;flex-direction:column;gap:10px}
+.aih{display:flex;flex-direction:column;gap:10px}
+.aib{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn2{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px;min-height:42px;text-decoration:none;cursor:pointer}
+.btn2:hover{border-color:var(--pri)}
+.aip{margin:0;max-height:72vh;overflow:auto;white-space:pre-wrap;word-break:break-word;background:#0F1A16;color:#DCEAE3;border-radius:14px;padding:16px 18px;font:13px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+.aisum{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.aipl{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;color:#fff;background:var(--pc)}
+.aifl{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.aitb{width:100%;border-collapse:collapse;font-size:14px}
+.aitb th,.aitb td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.aitb th{font:700 13px var(--h);color:var(--mut)}
+.aitb small{color:var(--mut)}
+.tw{overflow-x:auto}
+.aiph{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.aiph h3{font-size:18px}
+.aiL2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.aiL2 label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.q{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px}
+.q>span{min-width:220px;font-weight:600}
+.q input:not([type=radio]){flex:1 1 200px;width:auto}
+.rd{display:inline-flex;gap:5px;align-items:center}
+.aitk{display:inline-flex;margin-top:10px;font-weight:700;color:var(--pri);text-decoration:none;font-size:14px}
+@media print{.top,footer,.ptab,.aib,.aiL,#soan,#kiem-tra,#ngu-phap,.nc .lead,.aiw,.ttl,h2{display:none!important}.aifs{break-inside:avoid}}
+.aibim{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px 16px;display:flex;flex-direction:column;gap:8px}.aibim h3{font-size:16px}
